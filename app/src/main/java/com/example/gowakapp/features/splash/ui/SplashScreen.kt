@@ -16,18 +16,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.gowakapp.R
+import com.example.gowakapp.core.navigation.AppScreens
 import com.example.gowakapp.features.splash.ui.component.LottieSection
 import com.example.gowakapp.features.splash.ui.component.TextAndLoadingSection
 import kotlinx.coroutines.delay
 
 @Composable
-fun SplashScreen(
-    onAnimationFinished: () -> Unit
-) {
+fun SplashScreen(navController: NavHostController) {
 
     val composition by rememberLottieComposition(
         LottieCompositionSpec.RawRes(R.raw.weather_animation)
@@ -47,7 +47,9 @@ fun SplashScreen(
     LaunchedEffect(progress) {
         if (progress == 1f) {
             delay(500)
-            onAnimationFinished()
+            navController.navigate(AppScreens.Home) {
+                popUpTo(AppScreens.Splash) { inclusive = true }
+            }
         }
     }
 

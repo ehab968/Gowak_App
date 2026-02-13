@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.gowakapp.features.home.ui.HomeScreen
 import com.example.gowakapp.features.splash.ui.SplashScreen
 
 
@@ -18,15 +19,11 @@ fun AppNavGraph() {
     ) {
 
         composable<AppScreens.Splash> {
-            SplashScreen {
-                navController.navigate(AppScreens.Home) {
-                    popUpTo(AppScreens.Splash) { inclusive = true }
-                }
-            }
+            SplashScreen(navController)
         }
 
         composable<AppScreens.Home> {
-//            HomeScreen(navController)
+            HomeScreen(navController)
         }
 
         composable<AppScreens.Favorites> {

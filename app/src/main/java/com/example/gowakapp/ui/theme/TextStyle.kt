@@ -1,0 +1,22 @@
+package com.example.gowakapp.ui.theme
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+val TemperatureStyle = TextStyle(
+    fontSize = 72.sp,
+    fontWeight = FontWeight.ExtraBold,
+    color = Color.White,
+)
+val font16SemiWhiteSemiBold = TextStyle(
+    fontSize = 16.sp,
+    fontWeight = FontWeight.SemiBold,
+    color = SemiWhite,
+)
+val font14SemiWhiteMedium = TextStyle(
+    fontSize = 14.sp,
+    fontWeight = FontWeight.Medium,
+    color = SemiWhite,
+)
