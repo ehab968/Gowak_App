@@ -20,3 +20,8 @@ val font14SemiWhiteMedium = TextStyle(
     fontWeight = FontWeight.Medium,
     color = SemiWhite,
 )
+val font14WhiteSemiBold = TextStyle(
+    fontSize = 14.sp,
+    fontWeight = FontWeight.SemiBold,
+    color = White,
+)

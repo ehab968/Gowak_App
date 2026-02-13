@@ -13,6 +13,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.gowakapp.core.components.AppBackground
 import com.example.gowakapp.features.home.ui.components.HomeBar
+import com.example.gowakapp.features.home.ui.components.TemperatureDetailsSection
 import com.example.gowakapp.features.home.ui.components.TemperatureSection
 import com.example.gowakapp.ui.theme.GowakAppTheme
 
@@ -23,8 +24,12 @@ fun HomeScreen(navController: NavHostController) {
         HomeBar()
         Spacer(modifier = Modifier.height(32.dp))
         TemperatureSection()
+        Spacer(modifier = Modifier.height(24.dp))
+        TemperatureDetailsSection()
+
     }
 }
+
 
 @Preview()
 @Composable

@@ -12,3 +12,7 @@ val Pink40 = Color(0xFF7D5260)
 val PrimaryColor = Color(0xFF5b3e8c)
 val White = Color(0xFFFFFFFF)
 val SemiWhite = Color(0xFFDEDDDD)
+val BoxStartColor = Color(0xFF957DCD)
+val BoxEndColor = Color(0xFF523D7F)
+
+

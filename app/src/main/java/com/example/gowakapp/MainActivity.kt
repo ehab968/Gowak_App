@@ -31,9 +31,9 @@ class MainActivity : ComponentActivity() {
                         contentDescription = null,
                         modifier = Modifier
                             .fillMaxSize()
-                            .align(Alignment.BottomCenter),
+                            .align(Alignment.TopCenter),
                         contentScale = ContentScale.Crop,
-                        alpha = 0.4f
+                        alpha = 0.5f,
                     )
                     Scaffold(
                         modifier = Modifier
