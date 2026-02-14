@@ -17,8 +17,8 @@ fun AppCustomBox(modifier: Modifier, content: @Composable () -> Unit) {
             .background(
                 Brush.verticalGradient(
                     colorStops = arrayOf(
-                        0.0f to BoxStartColor.copy(alpha = 0.4f),
-                        1.0f to BoxEndColor.copy(alpha = 0.4f),
+                        0.0f to BoxStartColor.copy(alpha = 0.5f),
+                        1.0f to BoxEndColor.copy(alpha = 0.5f),
                     )
                 ), shape = RoundedCornerShape(8.dp)
             )
