@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -17,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gowakapp.core.components.AppCustomBox
@@ -32,7 +32,7 @@ fun OtherCitiesItem() {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(10.dp),
+                .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -47,8 +47,8 @@ fun OtherCitiesItem() {
                 horizontalAlignment = Alignment.Start,
                 modifier = Modifier.fillMaxHeight()
             ) {
-                Text("Delhi", style = AppTextStyles.font16WhiteSemiBold.copy(fontSize = 18.sp))
-                Spacer(modifier = Modifier.height(2.dp))
+                Text("Delhi", style = AppTextStyles.font16WhiteSemiBold)
+//                Spacer(modifier = Modifier.height(2.dp))
                 Text("Sunny", style = AppTextStyles.font14SemiWhiteSemiBold)
             }
             Text("30°", style = AppTextStyles.font16WhiteSemiBold.copy(fontSize = 18.sp))
@@ -56,3 +56,10 @@ fun OtherCitiesItem() {
         }
     }
 }
+
+@Preview(showBackground = true)
+@Composable
+fun OtherCitiesItemPreview() {
+    OtherCitiesItem()
+}
+

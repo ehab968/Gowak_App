@@ -8,36 +8,43 @@ import androidx.compose.ui.unit.sp
 object AppTextStyles {
 
     val TemperatureStyle = TextStyle(
+        fontFamily = AppFontFamily,
         fontSize = 72.sp,
         fontWeight = FontWeight.ExtraBold,
         color = Color.White,
     )
     val font16SemiWhiteSemiBold = TextStyle(
+        fontFamily = AppFontFamily,
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
         color = SemiWhite,
     )
     val font14SemiWhiteSemiBold = TextStyle(
+        fontFamily = AppFontFamily,
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
         color = SemiWhite,
     )
     val font10SemiWhiteSemiBold = TextStyle(
+        fontFamily = AppFontFamily,
         fontSize = 10.sp,
         fontWeight = FontWeight.SemiBold,
         color = SemiWhite,
     )
     val font14SemiWhiteMedium = TextStyle(
+        fontFamily = AppFontFamily,
         fontSize = 14.sp,
         fontWeight = FontWeight.Medium,
         color = SemiWhite,
     )
     val font14WhiteSemiBold = TextStyle(
+        fontFamily = AppFontFamily,
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
         color = White,
     )
     val font16WhiteSemiBold = TextStyle(
+        fontFamily = AppFontFamily,
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
         color = White,
