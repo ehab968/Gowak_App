@@ -1,4 +1,4 @@
-package com.example.gowakapp.features.home.ui.components
+package com.example.gowakapp.presentation.home.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement

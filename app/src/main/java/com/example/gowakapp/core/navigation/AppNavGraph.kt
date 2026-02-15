@@ -5,8 +5,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.gowakapp.features.home.ui.HomeScreen
-import com.example.gowakapp.features.splash.ui.SplashScreen
+import com.example.gowakapp.presentation.home.ui.HomeScreen
+import com.example.gowakapp.presentation.splash.ui.SplashScreen
 
 
 @Composable

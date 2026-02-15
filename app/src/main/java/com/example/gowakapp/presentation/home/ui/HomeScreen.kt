@@ -1,4 +1,4 @@
-package com.example.gowakapp.features.home.ui
+package com.example.gowakapp.presentation.home.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -14,13 +14,13 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.gowakapp.core.components.AppBackgroundColor
-import com.example.gowakapp.features.home.ui.components.HomeBar
-import com.example.gowakapp.features.home.ui.components.OtherCitiesLazyRow
-import com.example.gowakapp.features.home.ui.components.OtherCitiesText
-import com.example.gowakapp.features.home.ui.components.TemperatureDetailsSection
-import com.example.gowakapp.features.home.ui.components.TemperatureSection
-import com.example.gowakapp.features.home.ui.components.TodayForecastLazyRow
-import com.example.gowakapp.features.home.ui.components.TodayText
+import com.example.gowakapp.presentation.home.ui.components.HomeBar
+import com.example.gowakapp.presentation.home.ui.components.OtherCitiesLazyRow
+import com.example.gowakapp.presentation.home.ui.components.OtherCitiesText
+import com.example.gowakapp.presentation.home.ui.components.TemperatureDetailsSection
+import com.example.gowakapp.presentation.home.ui.components.TemperatureSection
+import com.example.gowakapp.presentation.home.ui.components.TodayForecastLazyRow
+import com.example.gowakapp.presentation.home.ui.components.TodayText
 import com.example.gowakapp.ui.theme.GowakAppTheme
 
 @Composable

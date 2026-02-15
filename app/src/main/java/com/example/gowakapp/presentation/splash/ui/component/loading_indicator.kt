@@ -1,4 +1,4 @@
-package com.example.gowakapp.features.splash.ui.component
+package com.example.gowakapp.presentation.splash.ui.component
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height

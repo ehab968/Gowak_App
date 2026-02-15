@@ -1,4 +1,4 @@
-package com.example.gowakapp.features.home.ui.components
+package com.example.gowakapp.presentation.home.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.rememberNavController
 import com.example.gowakapp.R
 import com.example.gowakapp.core.components.AppBackgroundColor
-import com.example.gowakapp.features.home.ui.HomeScreen
+import com.example.gowakapp.presentation.home.ui.HomeScreen
 import com.example.gowakapp.ui.theme.AppTextStyles
 import com.example.gowakapp.ui.theme.GowakAppTheme
 

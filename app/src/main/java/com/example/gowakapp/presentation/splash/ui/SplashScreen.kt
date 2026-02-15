@@ -1,4 +1,4 @@
-package com.example.gowakapp.features.splash.ui
+package com.example.gowakapp.presentation.splash.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,8 +21,8 @@ import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.example.gowakapp.R
 import com.example.gowakapp.core.navigation.AppScreens
-import com.example.gowakapp.features.splash.ui.component.LottieSection
-import com.example.gowakapp.features.splash.ui.component.TextAndLoadingSection
+import com.example.gowakapp.presentation.splash.ui.component.LottieSection
+import com.example.gowakapp.presentation.splash.ui.component.TextAndLoadingSection
 import com.example.gowakapp.ui.theme.AppColors
 import kotlinx.coroutines.delay
 

@@ -1,18 +1,22 @@
-package com.example.gowakapp.features.home.ui.components
+package com.example.gowakapp.presentation.home.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
-fun TodayText() {
+fun HomeBar() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -20,8 +24,8 @@ fun TodayText() {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text("Today", style = AppTextStyles.font16SemiWhiteSemiBold)
-        Text("7-Day Forecasts", style = AppTextStyles.font16SemiWhiteSemiBold)
+        HomeBarBox(Icons.Outlined.LocationOn)
+        Text("Gowak", style = AppTextStyles.font14WhiteSemiBold.copy(fontSize = 28.sp))
+        HomeBarBox(Icons.Filled.Refresh)
     }
-
 }
