@@ -1,12 +1,9 @@
 package com.example.gowakapp.features.home.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -18,46 +15,46 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.gowakapp.core.components.AppBackground
 import com.example.gowakapp.features.home.ui.components.HomeBar
+import com.example.gowakapp.features.home.ui.components.OtherCitiesLazyRow
+import com.example.gowakapp.features.home.ui.components.OtherCitiesText
 import com.example.gowakapp.features.home.ui.components.TemperatureDetailsSection
 import com.example.gowakapp.features.home.ui.components.TemperatureSection
-import com.example.gowakapp.features.home.ui.components.TodayForecastItem
+import com.example.gowakapp.features.home.ui.components.TodayForecastLazyRow
 import com.example.gowakapp.features.home.ui.components.TodayText
 import com.example.gowakapp.ui.theme.GowakAppTheme
 
 @Composable
 fun HomeScreen(navController: NavHostController) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier.fillMaxSize()
     ) {
         Spacer(modifier = Modifier.height(24.dp))
         HomeBar()
-        Spacer(modifier = Modifier.height(32.dp))
-        TemperatureSection()
-        Spacer(modifier = Modifier.height(24.dp))
-        TemperatureDetailsSection()
-        Spacer(modifier = Modifier.height(30.dp))
-        TodayText()
-        Spacer(modifier = Modifier.height(16.dp))
-        TodayForecastLazyRow()
-    }
-}
 
-@Composable
-fun TodayForecastLazyRow() {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
 
-    LazyRow(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.padding(horizontal = 16.dp)
-    ) {
-
-        items(5) { item ->
-            TodayForecastItem()
+            Spacer(modifier = Modifier.height(32.dp))
+            TemperatureSection()
+            Spacer(modifier = Modifier.height(24.dp))
+            TemperatureDetailsSection()
+            Spacer(modifier = Modifier.height(30.dp))
+            TodayText()
+            Spacer(modifier = Modifier.height(10.dp))
+            TodayForecastLazyRow()
+            Spacer(modifier = Modifier.height(30.dp))
+            OtherCitiesText()
+            Spacer(modifier = Modifier.height(10.dp))
+            OtherCitiesLazyRow()
+            Spacer(modifier = Modifier.height(25.dp))
         }
     }
 }
+
 
 @Preview()
 @Composable

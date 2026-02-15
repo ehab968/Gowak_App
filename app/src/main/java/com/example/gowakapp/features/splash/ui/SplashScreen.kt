@@ -1,7 +1,7 @@
 package com.example.gowakapp.features.splash.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -53,23 +53,22 @@ fun SplashScreen(navController: NavHostController) {
         }
     }
 
-    Box(
+
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(color = colorResource(R.color.splash_background)),
-        contentAlignment = Alignment.Center
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        LottieSection(composition, progress)
+        Spacer(modifier = Modifier.height(24.dp))
+        TextAndLoadingSection(textVisible)
 
-            LottieSection(composition, progress)
-            Spacer(modifier = Modifier.height(24.dp))
-            TextAndLoadingSection(textVisible)
-
-        }
     }
+
 }
 
 
