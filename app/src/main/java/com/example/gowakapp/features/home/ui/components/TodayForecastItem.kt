@@ -16,7 +16,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
 import com.example.gowakapp.core.components.AppCustomBox
-import com.example.gowakapp.ui.theme.font16SemiWhiteSemiBold
+import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
 fun TodayForecastItem() {
@@ -30,7 +30,7 @@ fun TodayForecastItem() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text("11 AM", style = font16SemiWhiteSemiBold)
+            Text("11 AM", style = AppTextStyles.font16SemiWhiteSemiBold)
             Spacer(modifier = Modifier.height(5.dp))
             Image(
                 modifier = Modifier.size(60.dp),
@@ -39,7 +39,7 @@ fun TodayForecastItem() {
             )
             Spacer(modifier = Modifier.height(5.dp))
 
-            Text("28°", style = font16SemiWhiteSemiBold)
+            Text("28°", style = AppTextStyles.font16SemiWhiteSemiBold)
         }
     }
 }

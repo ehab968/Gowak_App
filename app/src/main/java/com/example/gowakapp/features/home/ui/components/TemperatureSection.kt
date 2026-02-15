@@ -12,14 +12,13 @@ import androidx.navigation.compose.rememberNavController
 import com.example.gowakapp.R
 import com.example.gowakapp.core.components.AppBackground
 import com.example.gowakapp.features.home.ui.HomeScreen
+import com.example.gowakapp.ui.theme.AppTextStyles
 import com.example.gowakapp.ui.theme.GowakAppTheme
-import com.example.gowakapp.ui.theme.TemperatureStyle
-import com.example.gowakapp.ui.theme.font14SemiWhiteMedium
 
 @Composable
 public fun TemperatureSection() {
 
-    Text("Mostly Sunny", style = font14SemiWhiteMedium)
+    Text("Mostly Sunny", style = AppTextStyles.font14SemiWhiteMedium)
 
     Image(
         modifier = Modifier.size(180.dp),
@@ -27,10 +26,11 @@ public fun TemperatureSection() {
         contentDescription = "Sunny Icon"
 
     )
-    Text(" 28°", style = TemperatureStyle)
-    Text("Friday, 26 August 2022 | 10:00", style = font14SemiWhiteMedium)
+    Text(" 28°", style = AppTextStyles.TemperatureStyle)
+    Text("Friday, 26 August 2022 | 10:00", style = AppTextStyles.font14SemiWhiteMedium)
 
 }
+
 @Preview()
 @Composable
 fun HomeScreenPreview() {

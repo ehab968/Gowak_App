@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.gowakapp.ui.theme.font14WhiteSemiBold
+import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
 fun HomeBar() {
@@ -25,7 +25,7 @@ fun HomeBar() {
         verticalAlignment = Alignment.CenterVertically
     ) {
         HomeBarBox(Icons.Outlined.LocationOn)
-        Text("Gowak", style = font14WhiteSemiBold.copy(fontSize = 28.sp))
+        Text("Gowak", style = AppTextStyles.font14WhiteSemiBold.copy(fontSize = 28.sp))
         HomeBarBox(Icons.Filled.Refresh)
     }
 }

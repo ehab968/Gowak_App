@@ -20,8 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gowakapp.core.components.AppCustomBox
-import com.example.gowakapp.ui.theme.font14SemiWhiteSemiBold
-import com.example.gowakapp.ui.theme.font16WhiteSemiBold
+import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
 fun OtherCitiesItem() {
@@ -48,11 +47,11 @@ fun OtherCitiesItem() {
                 horizontalAlignment = Alignment.Start,
                 modifier = Modifier.fillMaxHeight()
             ) {
-                Text("Delhi", style = font16WhiteSemiBold.copy(fontSize = 18.sp))
+                Text("Delhi", style = AppTextStyles.font16WhiteSemiBold.copy(fontSize = 18.sp))
                 Spacer(modifier = Modifier.height(2.dp))
-                Text("Sunny", style = font14SemiWhiteSemiBold)
+                Text("Sunny", style = AppTextStyles.font14SemiWhiteSemiBold)
             }
-            Text("30°", style = font16WhiteSemiBold.copy(fontSize = 18.sp))
+            Text("30°", style = AppTextStyles.font16WhiteSemiBold.copy(fontSize = 18.sp))
 
         }
     }
