@@ -1,0 +1,28 @@
+package com.example.gowakapp.core.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.unit.dp
+import com.example.gowakapp.ui.theme.AppColors
+
+@Composable
+fun AppCustomBox(modifier: Modifier, content: @Composable () -> Unit) {
+    Box(
+        modifier = modifier
+            .background(
+                Brush.verticalGradient(
+                    colorStops = arrayOf(
+                        0.0f to AppColors.BoxStartColor.copy(alpha = 0.5f),
+                        1.0f to AppColors.BoxEndColor.copy(alpha = 0.5f),
+                    )
+                ), shape = RoundedCornerShape(8.dp)
+            )
+
+    ) {
+        content()
+    }
+}

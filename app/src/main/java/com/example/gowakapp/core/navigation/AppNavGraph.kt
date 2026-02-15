@@ -1,32 +1,31 @@
 package com.example.gowakapp.core.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
+import com.example.gowakapp.features.home.ui.HomeScreen
 import com.example.gowakapp.features.splash.ui.SplashScreen
 
 
 @Composable
-fun AppNavGraph() {
+fun AppNavGraph(navController: NavHostController, modifier: Modifier) {
 
-    val navController = rememberNavController()
+    val navController = navController
 
     NavHost(
         navController = navController,
-        startDestination = AppScreens.Splash
+        startDestination = AppScreens.Splash,
+        modifier = modifier
     ) {
 
         composable<AppScreens.Splash> {
-            SplashScreen {
-                navController.navigate(AppScreens.Home) {
-                    popUpTo(AppScreens.Splash) { inclusive = true }
-                }
-            }
+            SplashScreen(navController)
         }
 
         composable<AppScreens.Home> {
-//            HomeScreen(navController)
+            HomeScreen(navController)
         }
 
         composable<AppScreens.Favorites> {
