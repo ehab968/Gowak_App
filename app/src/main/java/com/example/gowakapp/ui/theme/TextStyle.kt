@@ -1,6 +1,5 @@
 package com.example.gowakapp.ui.theme
 
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -11,43 +10,43 @@ object AppTextStyles {
         fontFamily = AppFontFamily,
         fontSize = 72.sp,
         fontWeight = FontWeight.ExtraBold,
-        color = Color.White,
+        color = AppColors.White,
     )
     val font16SemiWhiteSemiBold = TextStyle(
         fontFamily = AppFontFamily,
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
-        color = SemiWhite,
+        color = AppColors.SemiWhite,
     )
     val font14SemiWhiteSemiBold = TextStyle(
         fontFamily = AppFontFamily,
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
-        color = SemiWhite,
+        color = AppColors.SemiWhite,
     )
     val font10SemiWhiteSemiBold = TextStyle(
         fontFamily = AppFontFamily,
         fontSize = 10.sp,
         fontWeight = FontWeight.SemiBold,
-        color = SemiWhite,
+        color = AppColors.SemiWhite,
     )
     val font14SemiWhiteMedium = TextStyle(
         fontFamily = AppFontFamily,
         fontSize = 14.sp,
         fontWeight = FontWeight.Medium,
-        color = SemiWhite,
+        color = AppColors.SemiWhite,
     )
     val font14WhiteSemiBold = TextStyle(
         fontFamily = AppFontFamily,
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
-        color = White,
+        color = AppColors.White,
     )
     val font16WhiteSemiBold = TextStyle(
         fontFamily = AppFontFamily,
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
-        color = White,
+        color = AppColors.White,
     )
 
 }

@@ -12,8 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.gowakapp.ui.theme.AppColors
 import com.example.gowakapp.ui.theme.AppTextStyles
-import com.example.gowakapp.ui.theme.SemiWhite
 
 @Composable
 fun OtherCitiesText() {
@@ -28,7 +28,7 @@ fun OtherCitiesText() {
         Icon(
             imageVector = Icons.Default.Add,
             contentDescription = "Add Icon",
-            tint = SemiWhite
+            tint = AppColors.SemiWhite
         )
     }
 }

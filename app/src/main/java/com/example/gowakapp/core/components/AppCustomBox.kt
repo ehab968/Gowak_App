@@ -7,8 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
-import com.example.gowakapp.ui.theme.BoxEndColor
-import com.example.gowakapp.ui.theme.BoxStartColor
+import com.example.gowakapp.ui.theme.AppColors
 
 @Composable
 fun AppCustomBox(modifier: Modifier, content: @Composable () -> Unit) {
@@ -17,8 +16,8 @@ fun AppCustomBox(modifier: Modifier, content: @Composable () -> Unit) {
             .background(
                 Brush.verticalGradient(
                     colorStops = arrayOf(
-                        0.0f to BoxStartColor.copy(alpha = 0.5f),
-                        1.0f to BoxEndColor.copy(alpha = 0.5f),
+                        0.0f to AppColors.BoxStartColor.copy(alpha = 0.5f),
+                        1.0f to AppColors.BoxEndColor.copy(alpha = 0.5f),
                     )
                 ), shape = RoundedCornerShape(8.dp)
             )

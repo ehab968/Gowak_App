@@ -48,7 +48,6 @@ fun OtherCitiesItem() {
                 modifier = Modifier.fillMaxHeight()
             ) {
                 Text("Delhi", style = AppTextStyles.font16WhiteSemiBold)
-//                Spacer(modifier = Modifier.height(2.dp))
                 Text("Sunny", style = AppTextStyles.font14SemiWhiteSemiBold)
             }
             Text("30°", style = AppTextStyles.font16WhiteSemiBold.copy(fontSize = 18.sp))

@@ -4,20 +4,20 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Scaffold
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.example.gowakapp.core.components.AppBackground
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.gowakapp.core.components.AppBackgroundColor
+import com.example.gowakapp.core.components.AppBackgroundImage
+import com.example.gowakapp.core.components.AppBottomBar
 import com.example.gowakapp.core.navigation.AppNavGraph
+import com.example.gowakapp.core.navigation.AppScreens
 import com.example.gowakapp.ui.theme.GowakAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -27,25 +27,23 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GowakAppTheme {
-                AppBackground {
-                    Image(
-                        painter = painterResource(R.drawable.app_background),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .align(Alignment.TopCenter)
-                            .graphicsLayer {
-                                blendMode = BlendMode.Softlight
-                            },
-                        contentScale = ContentScale.Crop,
-                    )
+                val navController = rememberNavController()
+                val navBackStackEntry = navController.currentBackStackEntryAsState()
+                val currentRoute = navBackStackEntry.value?.destination?.route
+                AppBackgroundColor {
+                    AppBackgroundImage()
                     Scaffold(
                         modifier = Modifier
                             .fillMaxSize()
                             .systemBarsPadding(),
-                        containerColor = Color.Transparent
+                        containerColor = Color.Transparent,
+                        bottomBar = {
+                            if (currentRoute != AppScreens.Splash::class.qualifiedName) {
+                                AppBottomBar(navController)
+                            }
+                        }
                     ) { innerPadding ->
-                        AppNavGraph()
+                        AppNavGraph(navController, Modifier.padding(innerPadding))
                     }
                 }
 
@@ -53,3 +51,5 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+

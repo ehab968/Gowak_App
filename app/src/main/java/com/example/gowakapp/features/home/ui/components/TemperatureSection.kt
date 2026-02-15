@@ -10,7 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.rememberNavController
 import com.example.gowakapp.R
-import com.example.gowakapp.core.components.AppBackground
+import com.example.gowakapp.core.components.AppBackgroundColor
 import com.example.gowakapp.features.home.ui.HomeScreen
 import com.example.gowakapp.ui.theme.AppTextStyles
 import com.example.gowakapp.ui.theme.GowakAppTheme
@@ -35,7 +35,7 @@ public fun TemperatureSection() {
 @Composable
 fun HomeScreenPreview() {
     GowakAppTheme {
-        AppBackground {
+        AppBackgroundColor {
             HomeScreen(navController = rememberNavController())
         }
     }

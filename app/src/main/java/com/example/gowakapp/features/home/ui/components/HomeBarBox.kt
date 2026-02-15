@@ -10,20 +10,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import com.example.gowakapp.ui.theme.White
+import com.example.gowakapp.ui.theme.AppColors
 
 @Composable
 fun HomeBarBox(imageVector: ImageVector) {
     Box(
         Modifier
             .size(40.dp)
-            .background(color = White.copy(0.3f), shape = RoundedCornerShape(5.dp)),
+            .background(color = AppColors.White.copy(0.3f), shape = RoundedCornerShape(5.dp)),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = imageVector,
             contentDescription = "",
-            tint = White
+            tint = AppColors.White
         )
     }
 }

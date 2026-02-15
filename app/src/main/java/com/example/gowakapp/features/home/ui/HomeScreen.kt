@@ -13,7 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.example.gowakapp.core.components.AppBackground
+import com.example.gowakapp.core.components.AppBackgroundColor
 import com.example.gowakapp.features.home.ui.components.HomeBar
 import com.example.gowakapp.features.home.ui.components.OtherCitiesLazyRow
 import com.example.gowakapp.features.home.ui.components.OtherCitiesText
@@ -50,7 +50,7 @@ fun HomeScreen(navController: NavHostController) {
             OtherCitiesText()
             Spacer(modifier = Modifier.height(10.dp))
             OtherCitiesLazyRow()
-            Spacer(modifier = Modifier.height(25.dp))
+            Spacer(modifier = Modifier.height(20.dp))
         }
     }
 }
@@ -60,7 +60,7 @@ fun HomeScreen(navController: NavHostController) {
 @Composable
 fun HomeScreenPreview() {
     GowakAppTheme {
-        AppBackground {
+        AppBackgroundColor {
             HomeScreen(navController = rememberNavController())
         }
     }
