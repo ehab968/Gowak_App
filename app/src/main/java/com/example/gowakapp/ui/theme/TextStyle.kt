@@ -9,7 +9,7 @@ object AppTextStyles {
     val TemperatureStyle = TextStyle(
         fontFamily = AppFontFamily,
         fontSize = 72.sp,
-        fontWeight = FontWeight.ExtraBold,
+        fontWeight = FontWeight.Bold,
         color = AppColors.White,
     )
     val font16SemiWhiteSemiBold = TextStyle(
@@ -45,6 +45,12 @@ object AppTextStyles {
     val font16WhiteSemiBold = TextStyle(
         fontFamily = AppFontFamily,
         fontSize = 16.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = AppColors.White,
+    )
+    val font24WhiteSemiBold = TextStyle(
+        fontFamily = AppFontFamily,
+        fontSize = 20.sp,
         fontWeight = FontWeight.SemiBold,
         color = AppColors.White,
     )
