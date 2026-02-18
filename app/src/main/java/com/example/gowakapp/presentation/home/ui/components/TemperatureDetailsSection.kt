@@ -10,9 +10,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.core.components.AppCustomBox
+import com.example.gowakapp.data.model.ForecastItem
 
 @Composable
-fun TemperatureDetailsSection() {
+fun TemperatureDetailsSection(forecastItem: ForecastItem) {
     AppCustomBox(
         modifier = Modifier
             .fillMaxWidth(0.85f)
@@ -26,9 +27,9 @@ fun TemperatureDetailsSection() {
             verticalAlignment = Alignment.CenterVertically
         ) {
 
-            TemperatureDetailsItem(title = "Precipitation", value = "30%")
-            TemperatureDetailsItem(title = "Wind Speed", value = "10 km/h")
-            TemperatureDetailsItem(title = "Humidity", value = "60%")
+            TemperatureDetailsItem(title = "Pressure", value = "30%")
+            TemperatureDetailsItem(title = "Wind Speed", value = "${forecastItem.wind.speed} km/h")
+            TemperatureDetailsItem(title = "Humidity", value = "${forecastItem.main.humidity}%")
         }
 
     }

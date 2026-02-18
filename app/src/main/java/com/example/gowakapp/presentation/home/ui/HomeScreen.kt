@@ -1,67 +1,67 @@
 package com.example.gowakapp.presentation.home.ui
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import android.Manifest
+import android.os.Build
+import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
 import com.example.gowakapp.core.components.AppBackgroundColor
-import com.example.gowakapp.presentation.home.ui.components.HomeBar
-import com.example.gowakapp.presentation.home.ui.components.OtherCitiesLazyRow
-import com.example.gowakapp.presentation.home.ui.components.OtherCitiesText
-import com.example.gowakapp.presentation.home.ui.components.TemperatureDetailsSection
-import com.example.gowakapp.presentation.home.ui.components.TemperatureSection
-import com.example.gowakapp.presentation.home.ui.components.TodayForecastLazyRow
-import com.example.gowakapp.presentation.home.ui.components.TodayText
+import com.example.gowakapp.core.components.LoadingState
+import com.example.gowakapp.core.utils.LocationHelper
+import com.example.gowakapp.presentation.home.ui.components.HomeScreenBody
+import com.example.gowakapp.presentation.home.view_model.HomeUiState
+import com.example.gowakapp.presentation.home.view_model.HomeViewModel
 import com.example.gowakapp.ui.theme.GowakAppTheme
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.isGranted
+import com.google.accompanist.permissions.rememberPermissionState
 
+@RequiresApi(Build.VERSION_CODES.O)
+@OptIn(ExperimentalPermissionsApi::class)
 @Composable
-fun HomeScreen(navController: NavHostController) {
-    Column(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        Spacer(modifier = Modifier.height(24.dp))
-        HomeBar()
+fun HomeScreen(
+    navController: NavHostController,
+    viewModel: HomeViewModel,
+    state: HomeUiState,
+    onReloadClick: () -> Unit
+) {
+    val context = LocalContext.current
+    val location = LocationHelper(context)
+    val permissionState = rememberPermissionState(Manifest.permission.ACCESS_FINE_LOCATION)
+    LaunchedEffect(permissionState.status) {
+        if (!permissionState.status.isGranted) {
+            permissionState.launchPermissionRequest()
+        } else {
+            location.getCurrentLocation(onLocationReceived = { lat, lon ->
+                viewModel.getHourlyWeather(lat, lon)
+            }, onError = { error ->
+                Toast.makeText(context, "Error getting location: $error", Toast.LENGTH_SHORT).show()
+            })
+        }
+    }
+    when (state) {
+        is HomeUiState.Loading -> LoadingState()
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        is HomeUiState.Success -> HomeScreenBody(state.data, onReloadClick)
 
-            Spacer(modifier = Modifier.height(24.dp))
-            TemperatureSection()
-            Spacer(modifier = Modifier.height(24.dp))
-            TemperatureDetailsSection()
-            Spacer(modifier = Modifier.height(30.dp))
-            TodayText()
-            Spacer(modifier = Modifier.height(10.dp))
-            TodayForecastLazyRow()
-            Spacer(modifier = Modifier.height(30.dp))
-            OtherCitiesText()
-            Spacer(modifier = Modifier.height(10.dp))
-            OtherCitiesLazyRow()
-            Spacer(modifier = Modifier.height(20.dp))
+        is HomeUiState.Error -> {
+            Toast.makeText(context, "Error: ${state.message}", Toast.LENGTH_SHORT).show()
         }
     }
 }
 
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Preview()
 @Composable
 fun HomeScreenPreview() {
     GowakAppTheme {
         AppBackgroundColor {
-            HomeScreen(navController = rememberNavController())
+            HomeScreenBody(onReloadClick = {})
         }
     }
 }

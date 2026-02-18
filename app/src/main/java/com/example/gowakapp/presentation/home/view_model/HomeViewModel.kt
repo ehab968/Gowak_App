@@ -1,5 +1,6 @@
 package com.example.gowakapp.presentation.home.view_model
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -9,22 +10,34 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
-    private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
-    val uiState: StateFlow<HomeUiState> = _uiState
+    private val _hourlyState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
+    val hourlyState: StateFlow<HomeUiState> = _hourlyState
+    private var currentLat: Double? = null
+    private var currentLon: Double? = null
 
-    fun getWeather(lat: Double, lon: Double) {
-        _uiState.value = HomeUiState.Loading
+    fun getHourlyWeather(lat: Double, lon: Double) {
+        currentLat = lat
+        currentLon = lon
+
+        _hourlyState.value = HomeUiState.Loading
         viewModelScope.launch {
-            val result = weatherRepo.getForecast(lat, lon)
-            result.onSuccess { weatherResponse ->
-                _uiState.value = HomeUiState.Success(weatherResponse)
-            }
-            result.onFailure { ex ->
-                _uiState.value = HomeUiState.Error(ex.message!!)
+            try {
+                val data = weatherRepo.getHourlyForecast(lat, lon)
+                _hourlyState.value = HomeUiState.Success(data)
+            } catch (e: Exception) {
+                _hourlyState.value = HomeUiState.Error(e.message ?: "")
             }
         }
     }
+
+    fun reloadWeather() {
+        Log.d("TAG", "reloadWeather: currentLat=$currentLat, currentLon=$currentLon")
+        getHourlyWeather(currentLat ?: return, currentLon ?: return)
+    }
+
+
 }
+
 
 class HomeViewModelFactory() : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

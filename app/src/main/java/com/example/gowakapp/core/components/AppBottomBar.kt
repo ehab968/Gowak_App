@@ -12,7 +12,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.gowakapp.core.navigation.BottomNavItem
-import com.example.gowakapp.ui.theme.AppColors
+import com.example.gowakapp.ui.theme.ColorManager
 import com.example.gowakapp.ui.theme.GowakAppTheme
 
 @Composable
@@ -54,10 +54,10 @@ fun AppBottomBar(navController: NavHostController) {
                 },
                 alwaysShowLabel = false,
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = AppColors.White,
-                    unselectedIconColor = AppColors.White.copy(alpha = 0.6f),
-                    selectedTextColor = AppColors.White,
-                    indicatorColor = AppColors.White.copy(alpha = 0.2f),
+                    selectedIconColor = ColorManager.White,
+                    unselectedIconColor = ColorManager.White.copy(alpha = 0.6f),
+                    selectedTextColor = ColorManager.White,
+                    indicatorColor = ColorManager.White.copy(alpha = 0.2f),
                 )
             )
         }

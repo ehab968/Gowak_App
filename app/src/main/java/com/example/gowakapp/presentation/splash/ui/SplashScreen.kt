@@ -23,7 +23,7 @@ import com.example.gowakapp.R
 import com.example.gowakapp.core.navigation.AppScreens
 import com.example.gowakapp.presentation.splash.ui.component.LottieSection
 import com.example.gowakapp.presentation.splash.ui.component.TextAndLoadingSection
-import com.example.gowakapp.ui.theme.AppColors
+import com.example.gowakapp.ui.theme.ColorManager
 import kotlinx.coroutines.delay
 
 @Composable
@@ -58,7 +58,7 @@ fun SplashScreen(navController: NavHostController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(color = AppColors.SplashScreenColor),
+            .background(color = ColorManager.SplashScreenColor),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

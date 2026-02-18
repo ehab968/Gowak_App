@@ -48,6 +48,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.compose.foundation.layout)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -67,8 +68,18 @@ dependencies {
     // retrofit
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+    // coil
     implementation("io.coil-kt:coil-compose:2.6.0")
-    
+
     // lifecycle-viewmodel-compose
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7")
+
+    // location
+    implementation("com.google.android.gms:play-services-location:21.0.1")
+    implementation("com.google.accompanist:accompanist-permissions:0.32.0")
+
+    // logging interceptor
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
 }
