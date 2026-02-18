@@ -34,11 +34,17 @@ fun AppNavGraph(navController: NavHostController, modifier: Modifier) {
         composable<AppScreens.Home> {
             val factory = HomeViewModelFactory()
             val viewModel = viewModel<HomeViewModel>(factory = factory)
-            val state = viewModel.hourlyState.collectAsState()
+            val hourlyState = viewModel.hourlyState.collectAsState()
+            val dailyState = viewModel.dailyState.collectAsState()
 
-            HomeScreen(navController, viewModel, state.value, onReloadClick = {
-                viewModel.reloadWeather()
-            })
+            HomeScreen(
+                navController = navController,
+                viewModel = viewModel,
+                hourlyState = hourlyState.value,
+                dailState = dailyState.value,
+                onReloadClick = {
+                    viewModel.reloadWeather()
+                })
         }
 
         composable<AppScreens.Favorites> {

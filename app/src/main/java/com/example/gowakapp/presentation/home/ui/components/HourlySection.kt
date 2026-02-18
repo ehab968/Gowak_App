@@ -7,12 +7,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.gowakapp.data.model.WeatherResponse
+import com.example.gowakapp.data.model.HourlyForecastResponse
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun HourlySection(weatherResponse: WeatherResponse) {
+fun HourlySection(hourlyForecastResponse: HourlyForecastResponse) {
     HourlyText()
     Spacer(modifier = Modifier.height(10.dp))
-    HourlyForecastLazyRow(weatherResponse.forecastList)
+    HourlyForecastLazyRow(hourlyForecastResponse.forecastList)
 }

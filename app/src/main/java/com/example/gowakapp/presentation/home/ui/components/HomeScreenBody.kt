@@ -14,12 +14,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.core.components.AppBackgroundColor
-import com.example.gowakapp.data.model.WeatherResponse
+import com.example.gowakapp.data.model.HourlyForecastResponse
 import com.example.gowakapp.ui.theme.GowakAppTheme
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun HomeScreenBody(weatherResponse: WeatherResponse? = null, onReloadClick: () -> Unit) {
+fun HomeScreenBody(
+    hourlyForecastResponse: HourlyForecastResponse? = null,
+    onReloadClick: () -> Unit
+) {
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -34,11 +37,14 @@ fun HomeScreenBody(weatherResponse: WeatherResponse? = null, onReloadClick: () -
         ) {
 
             Spacer(modifier = Modifier.height(24.dp))
-            TemperatureSection(weatherResponse!!.forecastList[0], weatherResponse.city)
+            TemperatureSection(
+                hourlyForecastResponse!!.forecastList[0],
+                hourlyForecastResponse.city
+            )
             Spacer(modifier = Modifier.height(24.dp))
-            TemperatureDetailsSection(weatherResponse.forecastList[0])
+            TemperatureDetailsSection(hourlyForecastResponse.forecastList[0])
             Spacer(modifier = Modifier.height(30.dp))
-            HourlySection(weatherResponse)
+            HourlySection(hourlyForecastResponse)
             Spacer(modifier = Modifier.height(30.dp))
             DaysForecastSection()
             Spacer(modifier = Modifier.height(30.dp))

@@ -53,7 +53,7 @@ public fun TemperatureSection(forecastItem: ForecastItem, city: City) {
 fun HomeScreenPreview() {
     GowakAppTheme {
         AppBackgroundColor {
-            HomeScreenBody(weatherResponse = null, onReloadClick = {})
+            HomeScreenBody(hourlyForecastResponse = null, onReloadClick = {})
         }
     }
 }

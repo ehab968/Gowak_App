@@ -48,4 +48,59 @@ data class Clouds(
 )
 
 
+data class City(
 
+    @SerializedName("id")
+    val id: Int,
+
+    @SerializedName("name")
+    val name: String,
+
+    @SerializedName("country")
+    val country: String,
+
+    @SerializedName("timezone")
+    val timezone: Int,
+
+    @SerializedName("sunrise")
+    val sunrise: Long,
+
+    @SerializedName("sunset")
+    val sunset: Long
+)
+
+data class MainData(
+
+    @SerializedName("temp")
+    val temperature: Double,
+
+    @SerializedName("feels_like")
+    val feelsLike: Double,
+
+    @SerializedName("temp_min")
+    val minTemperature: Double,
+
+    @SerializedName("temp_max")
+    val maxTemperature: Double,
+
+    @SerializedName("pressure")
+    val pressure: Int,
+
+    @SerializedName("humidity")
+    val humidity: Int
+)
+
+data class WeatherData(
+
+    @SerializedName("id")
+    val id: Int,
+
+    @SerializedName("main")
+    val main: String,
+
+    @SerializedName("description")
+    val description: String,
+
+    @SerializedName("icon")
+    val icon: String
+)

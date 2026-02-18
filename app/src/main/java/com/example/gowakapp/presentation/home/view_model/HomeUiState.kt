@@ -1,15 +1,14 @@
 package com.example.gowakapp.presentation.home.view_model
 
-import com.example.gowakapp.data.model.WeatherResponse
+sealed class HomeUiState<out T> {
 
-sealed class HomeUiState {
-    object Loading : HomeUiState()
+    object Loading : HomeUiState<Nothing>()
 
-    data class Success(
-        val data: WeatherResponse
-    ) : HomeUiState()
+    data class Success<T>(
+        val data: T
+    ) : HomeUiState<T>()
 
     data class Error(
         val message: String
-    ) : HomeUiState()
+    ) : HomeUiState<Nothing>()
 }

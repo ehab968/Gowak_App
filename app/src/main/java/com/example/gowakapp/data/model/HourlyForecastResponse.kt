@@ -2,7 +2,7 @@ package com.example.gowakapp.data.model
 
 import com.google.gson.annotations.SerializedName
 
-data class WeatherResponse(
+data class HourlyForecastResponse(
 
     @SerializedName("cod")
     val cod: String,
