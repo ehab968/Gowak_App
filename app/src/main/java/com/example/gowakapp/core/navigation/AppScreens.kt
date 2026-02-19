@@ -18,4 +18,7 @@ sealed class AppScreens() {
 
     @Serializable
     object Alerts : AppScreens()
+
+    @Serializable
+    object Map : AppScreens()
 }

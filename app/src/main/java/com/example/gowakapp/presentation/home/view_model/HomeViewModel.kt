@@ -26,9 +26,6 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
     private var currentLon: Double? = null
 
     fun getHourlyWeather(lat: Double, lon: Double) {
-        currentLat = lat
-        currentLon = lon
-
         _hourlyState.value = HomeUiState.Loading
         viewModelScope.launch {
             try {
@@ -88,8 +85,17 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
     }
 
     fun loadWeather(lat: Double, lon: Double) {
+        currentLat = lat
+        currentLon = lon
+        Log.d("MAP_TEST", "New Lat: $lat, New Lon: $lon")
         getHourlyWeather(lat, lon)
         getDailyWeather(lat, lon)
+    }
+
+    fun loadInitialWeather(lat: Double, lon: Double) {
+        if (currentLat == null && currentLon == null) {
+            loadWeather(lat, lon)
+        }
     }
 
     fun reloadWeather() {

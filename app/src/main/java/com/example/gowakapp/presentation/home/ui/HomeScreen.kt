@@ -14,6 +14,7 @@ import androidx.navigation.NavHostController
 import com.example.gowakapp.core.components.ErrorDialog
 import com.example.gowakapp.core.components.LoadingState
 import com.example.gowakapp.core.components.NoInternetScreen
+import com.example.gowakapp.core.navigation.AppScreens
 import com.example.gowakapp.core.utils.LocationHelper
 import com.example.gowakapp.data.model.DailyForecastResponse
 import com.example.gowakapp.data.model.HourlyForecastResponse
@@ -55,7 +56,12 @@ fun HomeScreen(
 
         hourlyState is HomeUiState.Success && dailyState is HomeUiState.Success -> {
             HomeScreenBody(
-                hourlyState.data, dailyState.data, onReloadClick
+                hourlyState.data,
+                dailyState.data,
+                onReloadClick,
+                onLocationClick = {
+                    navController.navigate(AppScreens.Map)
+                }
             )
         }
 
@@ -96,7 +102,7 @@ private fun LaunchedEffectAction(
                 context.startActivity(intent)
             } else {
                 locationHelper.getCurrentLocation(onLocationReceived = { lat, lon ->
-                    viewModel.loadWeather(lat, lon)
+                    viewModel.loadInitialWeather(lat, lon)
                 }, onError = { error ->
                     Toast.makeText(context, "Error getting location: $error", Toast.LENGTH_SHORT)
                         .show()
