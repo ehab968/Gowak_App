@@ -1,9 +1,11 @@
 package com.example.gowakapp
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -21,6 +23,7 @@ import com.example.gowakapp.core.navigation.AppScreens
 import com.example.gowakapp.ui.theme.GowakAppTheme
 
 class MainActivity : ComponentActivity() {
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -38,7 +41,9 @@ class MainActivity : ComponentActivity() {
                             .systemBarsPadding(),
                         containerColor = Color.Transparent,
                         bottomBar = {
-                            if (currentRoute != AppScreens.Splash::class.qualifiedName) {
+                            if (currentRoute != AppScreens.Splash::class.qualifiedName
+                                && currentRoute != AppScreens.Map::class.qualifiedName
+                            ) {
                                 AppBottomBar(navController)
                             }
                         }

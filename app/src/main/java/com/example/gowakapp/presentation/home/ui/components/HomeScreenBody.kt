@@ -2,6 +2,7 @@ package com.example.gowakapp.presentation.home.ui.components
 
 import android.os.Build
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,32 +21,35 @@ import com.example.gowakapp.data.model.HourlyForecastResponse
 fun HomeScreenBody(
     hourlyForecastResponse: HourlyForecastResponse? = null,
     dailyForecastResponse: DailyForecastResponse,
-    onReloadClick: () -> Unit
+    onReloadClick: () -> Unit,
+    onLocationClick: () -> Unit
 ) {
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Spacer(modifier = Modifier.height(24.dp))
-        HomeBar(onReloadClick = onReloadClick)
-        Spacer(modifier = Modifier.height(24.dp))
-        TemperatureSection(
-            hourlyForecastResponse!!.forecastList[0],
-            dailyForecastResponse.list.first(),
-            hourlyForecastResponse.city
-        )
-        Spacer(modifier = Modifier.height(24.dp))
-        TemperatureDetailsSection(hourlyForecastResponse.forecastList[0])
-        Spacer(modifier = Modifier.height(30.dp))
-        HourlySection(hourlyForecastResponse)
-        Spacer(modifier = Modifier.height(30.dp))
-        DaysForecastSection(dailyForecastResponse)
-        Spacer(modifier = Modifier.height(30.dp))
-        OtherCitiesSection()
-        Spacer(modifier = Modifier.height(20.dp))
+    Box(Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(modifier = Modifier.height(24.dp))
+            HomeBar(onReloadClick = onReloadClick, onLocationClick = onLocationClick)
+            Spacer(modifier = Modifier.height(24.dp))
+            TemperatureSection(
+                hourlyForecastResponse!!.forecastList[0],
+                dailyForecastResponse.list.first(),
+                hourlyForecastResponse.city
+            )
+            Spacer(modifier = Modifier.height(24.dp))
+            TemperatureDetailsSection(hourlyForecastResponse.forecastList[0])
+            Spacer(modifier = Modifier.height(30.dp))
+            HourlySection(hourlyForecastResponse)
+            Spacer(modifier = Modifier.height(30.dp))
+            DaysForecastSection(dailyForecastResponse)
+            Spacer(modifier = Modifier.height(30.dp))
+            OtherCitiesSection()
+            Spacer(modifier = Modifier.height(80.dp))
+        }
+        MapFloatingButton(onLocationClick)
     }
-
 }
