@@ -1,42 +1,45 @@
 package com.example.gowakapp.presentation.home.ui.components
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.size
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation.compose.rememberNavController
-import com.example.gowakapp.R
-import com.example.gowakapp.core.components.AppBackgroundColor
-import com.example.gowakapp.presentation.home.ui.HomeScreen
+import androidx.compose.ui.unit.sp
+import com.example.gowakapp.core.utils.formatTime
+import com.example.gowakapp.data.model.City
+import com.example.gowakapp.data.model.DailyItem
+import com.example.gowakapp.data.model.ForecastItem
 import com.example.gowakapp.ui.theme.AppTextStyles
-import com.example.gowakapp.ui.theme.GowakAppTheme
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
-public fun TemperatureSection() {
+public fun TemperatureSection(forecastItem: ForecastItem, dailyItem: DailyItem, city: City) {
+    val sunsetTime = formatTime(city.sunset)
+    val sunriseTime = formatTime(city.sunrise)
 
-    Text("Mostly Sunny", style = AppTextStyles.font14SemiWhiteMedium)
+    FeelsLikeRow(forecastItem)
 
-    Image(
-        modifier = Modifier.size(180.dp),
-        painter = painterResource(id = R.drawable.cloudy_weather),
-        contentDescription = "Sunny Icon"
+    Spacer(modifier = Modifier.height(16.dp))
 
+    Text(city.name, style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp))
+    Text(" ${forecastItem.main.temperature.toInt()}°", style = AppTextStyles.TemperatureStyle)
+    Text(
+        text = "H: ${dailyItem.temp.max.toInt()}° " +
+                " L: ${forecastItem.main.minTemperature.toInt()}°",
+        style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp),
     )
-    Text(" 28°", style = AppTextStyles.TemperatureStyle)
-    Text("Friday, 26 August 2022 | 10:00", style = AppTextStyles.font14SemiWhiteMedium)
+    Spacer(modifier = Modifier.height(4.dp))
 
-}
+    Row() {
+        Text("Sunset $sunsetTime", style = AppTextStyles.font14SemiWhiteMedium)
+        Spacer(modifier = Modifier.width(16.dp))
+        Text("Sunrise $sunriseTime", style = AppTextStyles.font14SemiWhiteMedium)
 
-@Preview()
-@Composable
-fun HomeScreenPreview() {
-    GowakAppTheme {
-        AppBackgroundColor {
-            HomeScreen(navController = rememberNavController())
-        }
     }
 }

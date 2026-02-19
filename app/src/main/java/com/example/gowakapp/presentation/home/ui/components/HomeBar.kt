@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.sp
 import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
-fun HomeBar() {
+fun HomeBar(onReloadClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -24,8 +24,11 @@ fun HomeBar() {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        HomeBarBox(Icons.Outlined.LocationOn)
+        HomeBarBox(
+            Icons.Outlined.LocationOn,
+            onClick = {}
+        )
         Text("Gowak", style = AppTextStyles.font14WhiteSemiBold.copy(fontSize = 28.sp))
-        HomeBarBox(Icons.Filled.Refresh)
+        HomeBarBox(Icons.Filled.Refresh, onClick = onReloadClick)
     }
 }

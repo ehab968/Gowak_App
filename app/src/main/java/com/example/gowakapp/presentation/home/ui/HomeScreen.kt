@@ -1,67 +1,107 @@
 package com.example.gowakapp.presentation.home.ui
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
-import com.example.gowakapp.core.components.AppBackgroundColor
-import com.example.gowakapp.presentation.home.ui.components.HomeBar
-import com.example.gowakapp.presentation.home.ui.components.OtherCitiesLazyRow
-import com.example.gowakapp.presentation.home.ui.components.OtherCitiesText
-import com.example.gowakapp.presentation.home.ui.components.TemperatureDetailsSection
-import com.example.gowakapp.presentation.home.ui.components.TemperatureSection
-import com.example.gowakapp.presentation.home.ui.components.TodayForecastLazyRow
-import com.example.gowakapp.presentation.home.ui.components.TodayText
-import com.example.gowakapp.ui.theme.GowakAppTheme
+import com.example.gowakapp.core.components.ErrorDialog
+import com.example.gowakapp.core.components.LoadingState
+import com.example.gowakapp.core.components.NoInternetScreen
+import com.example.gowakapp.core.utils.LocationHelper
+import com.example.gowakapp.data.model.DailyForecastResponse
+import com.example.gowakapp.data.model.HourlyForecastResponse
+import com.example.gowakapp.presentation.home.ui.components.HomeScreenBody
+import com.example.gowakapp.presentation.home.view_model.HomeUiState
+import com.example.gowakapp.presentation.home.view_model.HomeViewModel
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.PermissionState
+import com.google.accompanist.permissions.isGranted
+import com.google.accompanist.permissions.rememberPermissionState
 
+@RequiresApi(Build.VERSION_CODES.O)
+@OptIn(ExperimentalPermissionsApi::class)
 @Composable
-fun HomeScreen(navController: NavHostController) {
-    Column(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        Spacer(modifier = Modifier.height(24.dp))
-        HomeBar()
+fun HomeScreen(
+    navController: NavHostController,
+    viewModel: HomeViewModel,
+    hourlyState: HomeUiState<HourlyForecastResponse>,
+    dailyState: HomeUiState<DailyForecastResponse>,
+    onReloadClick: () -> Unit
+) {
+    val context = LocalContext.current
+    val locationHelper = LocationHelper(context)
+    val permissionState = rememberPermissionState(Manifest.permission.ACCESS_FINE_LOCATION)
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
 
-            Spacer(modifier = Modifier.height(32.dp))
-            TemperatureSection()
-            Spacer(modifier = Modifier.height(24.dp))
-            TemperatureDetailsSection()
-            Spacer(modifier = Modifier.height(30.dp))
-            TodayText()
-            Spacer(modifier = Modifier.height(10.dp))
-            TodayForecastLazyRow()
-            Spacer(modifier = Modifier.height(30.dp))
-            OtherCitiesText()
-            Spacer(modifier = Modifier.height(10.dp))
-            OtherCitiesLazyRow()
-            Spacer(modifier = Modifier.height(20.dp))
+    LaunchedEffectAction(permissionState, locationHelper, context, viewModel)
+
+    when {
+        hourlyState is HomeUiState.NoInternet ||
+                dailyState is HomeUiState.NoInternet -> {
+
+            NoInternetScreen(
+                onRetry = {
+                    viewModel.reloadWeather()
+                }
+            )
         }
+
+        hourlyState is HomeUiState.Success && dailyState is HomeUiState.Success -> {
+            HomeScreenBody(
+                hourlyState.data, dailyState.data, onReloadClick
+            )
+        }
+
+
+        hourlyState is HomeUiState.Error -> {
+            ErrorDialog(message = hourlyState.message, onDismiss = {}, onRetry = {
+                viewModel.reloadWeather()
+            })
+        }
+
+        dailyState is HomeUiState.Error -> {
+            ErrorDialog(message = dailyState.message, onDismiss = {}, onRetry = {
+                viewModel.reloadWeather()
+            })
+        }
+
+        else -> LoadingState()
     }
+
+
 }
 
-
-@Preview()
 @Composable
-fun HomeScreenPreview() {
-    GowakAppTheme {
-        AppBackgroundColor {
-            HomeScreen(navController = rememberNavController())
+@OptIn(ExperimentalPermissionsApi::class)
+private fun LaunchedEffectAction(
+    permissionState: PermissionState,
+    locationHelper: LocationHelper,
+    context: Context,
+    viewModel: HomeViewModel
+) {
+    LaunchedEffect(permissionState.status) {
+        if (!permissionState.status.isGranted) {
+            permissionState.launchPermissionRequest()
+        } else {
+            if (!locationHelper.isGpsEnabled(context)) {
+                Toast.makeText(context, "Please enable GPS", Toast.LENGTH_SHORT).show()
+                val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+                context.startActivity(intent)
+            } else {
+                locationHelper.getCurrentLocation(onLocationReceived = { lat, lon ->
+                    viewModel.loadWeather(lat, lon)
+                }, onError = { error ->
+                    Toast.makeText(context, "Error getting location: $error", Toast.LENGTH_SHORT)
+                        .show()
+                })
+            }
         }
     }
 }
