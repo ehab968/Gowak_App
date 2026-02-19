@@ -11,4 +11,6 @@ sealed class HomeUiState<out T> {
     data class Error(
         val message: String
     ) : HomeUiState<Nothing>()
+
+    object NoInternet : HomeUiState<Nothing>()
 }

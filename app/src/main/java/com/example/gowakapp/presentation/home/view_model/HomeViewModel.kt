@@ -10,6 +10,8 @@ import com.example.gowakapp.data.model.HourlyForecastResponse
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 
 class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
     private val _hourlyState =
@@ -33,7 +35,23 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
                 val data = weatherRepo.getHourlyForecast(lat, lon)
                 _hourlyState.value = HomeUiState.Success(data)
             } catch (e: Exception) {
-                _hourlyState.value = HomeUiState.Error(e.message ?: "")
+
+                when (e) {
+
+                    is UnknownHostException -> {
+                        _hourlyState.value = HomeUiState.NoInternet
+                    }
+
+                    is SocketTimeoutException -> {
+                        _hourlyState.value =
+                            HomeUiState.Error("Connection Timeout")
+                    }
+
+                    else -> {
+                        _hourlyState.value =
+                            HomeUiState.Error(e.message ?: "Something went wrong")
+                    }
+                }
             }
         }
     }
@@ -48,8 +66,23 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
                 val data = weatherRepo.getDailyForecast(lat, lon)
                 _dailyState.value = HomeUiState.Success(data)
             } catch (e: Exception) {
-                _dailyState.value =
-                    HomeUiState.Error(e.message ?: "")
+
+                when (e) {
+
+                    is UnknownHostException -> {
+                        _dailyState.value = HomeUiState.NoInternet
+                    }
+
+                    is SocketTimeoutException -> {
+                        _dailyState.value =
+                            HomeUiState.Error("Connection Timeout")
+                    }
+
+                    else -> {
+                        _dailyState.value =
+                            HomeUiState.Error(e.message ?: "Something went wrong")
+                    }
+                }
             }
         }
     }
@@ -61,7 +94,7 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
 
     fun reloadWeather() {
         Log.d("TAG", "reloadWeather: currentLat=$currentLat, currentLon=$currentLon")
-        getHourlyWeather(currentLat ?: return, currentLon ?: return)
+        loadWeather(currentLat ?: return, currentLon ?: return)
     }
 
 }

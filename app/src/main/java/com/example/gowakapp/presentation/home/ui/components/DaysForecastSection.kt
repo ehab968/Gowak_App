@@ -5,10 +5,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.gowakapp.data.model.DailyForecastResponse
 
 @Composable
-fun DaysForecastSection() {
+fun DaysForecastSection(dailyForecastResponse: DailyForecastResponse) {
     TodayText()
     Spacer(modifier = Modifier.height(10.dp))
-    TodayForecastLazyColumn()
+    TodayForecastLazyColumn(dailyForecastResponse)
 }

@@ -9,19 +9,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.gowakapp.core.components.AppBackgroundColor
 import com.example.gowakapp.core.utils.formatTime
 import com.example.gowakapp.data.model.City
+import com.example.gowakapp.data.model.DailyItem
 import com.example.gowakapp.data.model.ForecastItem
 import com.example.gowakapp.ui.theme.AppTextStyles
-import com.example.gowakapp.ui.theme.GowakAppTheme
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-public fun TemperatureSection(forecastItem: ForecastItem, city: City) {
+public fun TemperatureSection(forecastItem: ForecastItem, dailyItem: DailyItem, city: City) {
     val sunsetTime = formatTime(city.sunset)
     val sunriseTime = formatTime(city.sunrise)
 
@@ -32,7 +30,7 @@ public fun TemperatureSection(forecastItem: ForecastItem, city: City) {
     Text(city.name, style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp))
     Text(" ${forecastItem.main.temperature.toInt()}°", style = AppTextStyles.TemperatureStyle)
     Text(
-        text = "H: ${forecastItem.main.maxTemperature.toInt()}° " +
+        text = "H: ${dailyItem.temp.max.toInt()}° " +
                 " L: ${forecastItem.main.minTemperature.toInt()}°",
         style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp),
     )
@@ -43,17 +41,5 @@ public fun TemperatureSection(forecastItem: ForecastItem, city: City) {
         Spacer(modifier = Modifier.width(16.dp))
         Text("Sunrise $sunriseTime", style = AppTextStyles.font14SemiWhiteMedium)
 
-    }
-}
-
-
-@RequiresApi(Build.VERSION_CODES.O)
-@Preview()
-@Composable
-fun HomeScreenPreview() {
-    GowakAppTheme {
-        AppBackgroundColor {
-            HomeScreenBody(hourlyForecastResponse = null, onReloadClick = {})
-        }
     }
 }

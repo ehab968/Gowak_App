@@ -34,7 +34,7 @@ fun TemperatureRangeBar(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .height(6.dp)
+            .height(5.dp)
             .background(
                 Color.White.copy(alpha = 0.2f),
                 shape = RoundedCornerShape(50)

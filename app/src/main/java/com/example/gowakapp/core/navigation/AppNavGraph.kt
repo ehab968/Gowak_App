@@ -41,7 +41,7 @@ fun AppNavGraph(navController: NavHostController, modifier: Modifier) {
                 navController = navController,
                 viewModel = viewModel,
                 hourlyState = hourlyState.value,
-                dailState = dailyState.value,
+                dailyState = dailyState.value,
                 onReloadClick = {
                     viewModel.reloadWeather()
                 })

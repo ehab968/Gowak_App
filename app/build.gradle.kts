@@ -78,8 +78,8 @@ dependencies {
     // location
     implementation("com.google.android.gms:play-services-location:21.0.1")
     implementation("com.google.accompanist:accompanist-permissions:0.32.0")
+    
+    implementation("androidx.compose.material:material:1.6.0")
 
-    // logging interceptor
-    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 
 }

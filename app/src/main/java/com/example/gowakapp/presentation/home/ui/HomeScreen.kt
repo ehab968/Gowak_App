@@ -1,6 +1,7 @@
 package com.example.gowakapp.presentation.home.ui
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -10,7 +11,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
+import com.example.gowakapp.core.components.ErrorDialog
 import com.example.gowakapp.core.components.LoadingState
+import com.example.gowakapp.core.components.NoInternetScreen
 import com.example.gowakapp.core.utils.LocationHelper
 import com.example.gowakapp.data.model.DailyForecastResponse
 import com.example.gowakapp.data.model.HourlyForecastResponse
@@ -18,6 +21,7 @@ import com.example.gowakapp.presentation.home.ui.components.HomeScreenBody
 import com.example.gowakapp.presentation.home.view_model.HomeUiState
 import com.example.gowakapp.presentation.home.view_model.HomeViewModel
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.PermissionState
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 
@@ -28,14 +32,60 @@ fun HomeScreen(
     navController: NavHostController,
     viewModel: HomeViewModel,
     hourlyState: HomeUiState<HourlyForecastResponse>,
-    dailState: HomeUiState<DailyForecastResponse>,
+    dailyState: HomeUiState<DailyForecastResponse>,
     onReloadClick: () -> Unit
 ) {
     val context = LocalContext.current
     val locationHelper = LocationHelper(context)
     val permissionState = rememberPermissionState(Manifest.permission.ACCESS_FINE_LOCATION)
 
-    
+
+    LaunchedEffectAction(permissionState, locationHelper, context, viewModel)
+
+    when {
+        hourlyState is HomeUiState.NoInternet ||
+                dailyState is HomeUiState.NoInternet -> {
+
+            NoInternetScreen(
+                onRetry = {
+                    viewModel.reloadWeather()
+                }
+            )
+        }
+
+        hourlyState is HomeUiState.Success && dailyState is HomeUiState.Success -> {
+            HomeScreenBody(
+                hourlyState.data, dailyState.data, onReloadClick
+            )
+        }
+
+
+        hourlyState is HomeUiState.Error -> {
+            ErrorDialog(message = hourlyState.message, onDismiss = {}, onRetry = {
+                viewModel.reloadWeather()
+            })
+        }
+
+        dailyState is HomeUiState.Error -> {
+            ErrorDialog(message = dailyState.message, onDismiss = {}, onRetry = {
+                viewModel.reloadWeather()
+            })
+        }
+
+        else -> LoadingState()
+    }
+
+
+}
+
+@Composable
+@OptIn(ExperimentalPermissionsApi::class)
+private fun LaunchedEffectAction(
+    permissionState: PermissionState,
+    locationHelper: LocationHelper,
+    context: Context,
+    viewModel: HomeViewModel
+) {
     LaunchedEffect(permissionState.status) {
         if (!permissionState.status.isGranted) {
             permissionState.launchPermissionRequest()
@@ -53,16 +103,5 @@ fun HomeScreen(
                 })
             }
         }
-    }
-
-
-    when (hourlyState) {
-        is HomeUiState.Success -> HomeScreenBody(hourlyState.data, onReloadClick)
-
-        is HomeUiState.Error -> {
-            Toast.makeText(context, "Error: ${hourlyState.message}", Toast.LENGTH_SHORT).show()
-        }
-
-        else -> LoadingState()
     }
 }
