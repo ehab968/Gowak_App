@@ -57,6 +57,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.compose.material:material:1.6.0")
+    
     // lottie
     implementation("com.airbnb.android:lottie-compose:6.4.0")
 
@@ -78,8 +80,10 @@ dependencies {
     // location
     implementation("com.google.android.gms:play-services-location:21.0.1")
     implementation("com.google.accompanist:accompanist-permissions:0.32.0")
-    
-    implementation("androidx.compose.material:material:1.6.0")
 
+
+    // maps
+    implementation("com.google.maps.android:maps-compose:4.3.0")
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
 
 }
