@@ -7,6 +7,8 @@ import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
 import androidx.annotation.RequiresApi
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
@@ -34,7 +36,11 @@ fun HomeScreen(
     viewModel: HomeViewModel,
     hourlyState: HomeUiState<HourlyForecastResponse>,
     dailyState: HomeUiState<DailyForecastResponse>,
-    onReloadClick: () -> Unit
+    isFav: Boolean,
+    onReloadClick: () -> Unit,
+    onFavoriteClick: () -> Unit,
+    snackBarHostState: SnackbarHostState
+
 ) {
     val context = LocalContext.current
     val locationHelper = LocationHelper(context)
@@ -44,14 +50,8 @@ fun HomeScreen(
     LaunchedEffectAction(permissionState, locationHelper, context, viewModel)
 
     when {
-        hourlyState is HomeUiState.NoInternet ||
-                dailyState is HomeUiState.NoInternet -> {
-
-            NoInternetScreen(
-                onRetry = {
-                    viewModel.reloadWeather()
-                }
-            )
+        hourlyState is HomeUiState.NoInternet || dailyState is HomeUiState.NoInternet -> {
+            NoInternetScreen(onRetry = { viewModel.reloadWeather() })
         }
 
         hourlyState is HomeUiState.Success && dailyState is HomeUiState.Success -> {
@@ -59,9 +59,9 @@ fun HomeScreen(
                 hourlyState.data,
                 dailyState.data,
                 onReloadClick,
-                onLocationClick = {
-                    navController.navigate(AppScreens.Map)
-                }
+                onFavoriteClick = onFavoriteClick,
+                onMapClick = { navController.navigate(AppScreens.Map) },
+                isFav = isFav,
             )
         }
 
@@ -81,7 +81,15 @@ fun HomeScreen(
         else -> LoadingState()
     }
 
-
+    LaunchedEffect(viewModel.favoriteEvent) {
+        viewModel.favoriteEvent.collect { message ->
+            val result = snackBarHostState.showSnackbar(
+                message = message,
+                actionLabel = "Ok",
+                duration = SnackbarDuration.Short
+            )
+        }
+    }
 }
 
 @Composable

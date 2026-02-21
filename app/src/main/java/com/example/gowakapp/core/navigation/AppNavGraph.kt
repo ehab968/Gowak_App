@@ -2,11 +2,13 @@ package com.example.gowakapp.core.navigation
 
 import android.os.Build
 import androidx.annotation.RequiresApi
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -21,7 +23,11 @@ import com.example.gowakapp.presentation.splash.ui.SplashScreen
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun AppNavGraph(navController: NavHostController, modifier: Modifier) {
+fun AppNavGraph(
+    navController: NavHostController,
+    modifier: Modifier,
+    snackBarHostState: SnackbarHostState
+) {
 
     val navController = navController
 
@@ -36,19 +42,22 @@ fun AppNavGraph(navController: NavHostController, modifier: Modifier) {
         }
 
         composable<AppScreens.Home> {
-            val factory = HomeViewModelFactory()
+            val context = LocalContext.current.applicationContext
+            val factory = HomeViewModelFactory(context)
             val viewModel = viewModel<HomeViewModel>(factory = factory)
             val hourlyState = viewModel.hourlyState.collectAsState()
             val dailyState = viewModel.dailyState.collectAsState()
-
+            val isFavorite = viewModel.isFavorite.collectAsState().value
             HomeScreen(
                 navController = navController,
+                snackBarHostState = snackBarHostState,
                 viewModel = viewModel,
                 hourlyState = hourlyState.value,
                 dailyState = dailyState.value,
-                onReloadClick = {
-                    viewModel.reloadWeather()
-                })
+                onReloadClick = { viewModel.reloadWeather() },
+                isFav = isFavorite,
+                onFavoriteClick = { viewModel.toggleFavorite() }
+            )
         }
 
         composable<AppScreens.Map> {

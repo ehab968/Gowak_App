@@ -1,14 +1,22 @@
 package com.example.gowakapp.presentation.home.view_model
 
+import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.gowakapp.data.WeatherRepo
 import com.example.gowakapp.data.model.DailyForecastResponse
+import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.data.model.HourlyForecastResponse
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
@@ -22,74 +30,76 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
 
     val dailyState: StateFlow<HomeUiState<DailyForecastResponse>> = _dailyState
 
+    private val _currentLocation = MutableStateFlow<Pair<Double, Double>?>(null)
+    val currentFavorite: StateFlow<FavoriteModel?> =
+        _currentLocation
+            .filterNotNull()
+            .flatMapLatest { (lat, lon) ->
+                weatherRepo.getFavorite(lat, lon)
+            }
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(5000),
+                null
+            )
+
+    val isFavorite: StateFlow<Boolean> =
+        currentFavorite
+            .map { it != null }
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(5000),
+                false
+            )
+    private val _favoriteEvent = MutableSharedFlow<String>()
+    val favoriteEvent = _favoriteEvent
+
     private var currentLat: Double? = null
     private var currentLon: Double? = null
-
-    fun getHourlyWeather(lat: Double, lon: Double) {
-        _hourlyState.value = HomeUiState.Loading
-        viewModelScope.launch {
-            try {
-                val data = weatherRepo.getHourlyForecast(lat, lon)
-                _hourlyState.value = HomeUiState.Success(data)
-            } catch (e: Exception) {
-
-                when (e) {
-
-                    is UnknownHostException -> {
-                        _hourlyState.value = HomeUiState.NoInternet
-                    }
-
-                    is SocketTimeoutException -> {
-                        _hourlyState.value =
-                            HomeUiState.Error("Connection Timeout")
-                    }
-
-                    else -> {
-                        _hourlyState.value =
-                            HomeUiState.Error(e.message ?: "Something went wrong")
-                    }
-                }
-            }
-        }
-    }
-
-
-    fun getDailyWeather(lat: Double, lon: Double) {
-
-        _dailyState.value = HomeUiState.Loading
-
-        viewModelScope.launch {
-            try {
-                val data = weatherRepo.getDailyForecast(lat, lon)
-                _dailyState.value = HomeUiState.Success(data)
-            } catch (e: Exception) {
-
-                when (e) {
-
-                    is UnknownHostException -> {
-                        _dailyState.value = HomeUiState.NoInternet
-                    }
-
-                    is SocketTimeoutException -> {
-                        _dailyState.value =
-                            HomeUiState.Error("Connection Timeout")
-                    }
-
-                    else -> {
-                        _dailyState.value =
-                            HomeUiState.Error(e.message ?: "Something went wrong")
-                    }
-                }
-            }
-        }
-    }
+    private lateinit var favoriteModel: FavoriteModel
 
     fun loadWeather(lat: Double, lon: Double) {
         currentLat = lat
         currentLon = lon
-        Log.d("MAP_TEST", "New Lat: $lat, New Lon: $lon")
-        getHourlyWeather(lat, lon)
-        getDailyWeather(lat, lon)
+        _currentLocation.value = Pair(lat, lon)
+
+        viewModelScope.launch {
+            _hourlyState.value = HomeUiState.Loading
+            _dailyState.value = HomeUiState.Loading
+
+            try {
+                val hourlyData = weatherRepo.getHourlyForecast(lat, lon)
+                val dailyData = weatherRepo.getDailyForecast(lat, lon)
+
+                favoriteModel = FavoriteModel(
+                    latitude = lat,
+                    longitude = lon,
+                    name = dailyData.city.name,
+                    temperature = hourlyData.forecastList.first().main.temperature,
+                    high = dailyData.list.first().temp.max,
+                    low = dailyData.list.first().temp.min,
+                    description = hourlyData.forecastList.first().weather.first().description,
+                    weatherIcon = hourlyData.forecastList.first().weather.first().icon,
+                )
+
+                _hourlyState.value = HomeUiState.Success(hourlyData)
+                _dailyState.value = HomeUiState.Success(dailyData)
+
+            } catch (e: Exception) {
+                handleError(e)
+            }
+        }
+    }
+
+    private fun handleError(e: Exception) {
+        val state = when (e) {
+            is UnknownHostException -> HomeUiState.NoInternet
+            is SocketTimeoutException -> HomeUiState.Error("Connection Timeout")
+            else -> HomeUiState.Error(e.message ?: "Something went wrong")
+        }
+
+        _hourlyState.value = state
+        _dailyState.value = state
     }
 
     fun loadInitialWeather(lat: Double, lon: Double) {
@@ -103,12 +113,28 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
         loadWeather(currentLat ?: return, currentLon ?: return)
     }
 
+    fun toggleFavorite() {
+        viewModelScope.launch {
+            try {
+                val favorite = currentFavorite.value
+
+                if (favorite != null) {
+                    weatherRepo.removeFavorite(favorite.id)
+                    _favoriteEvent.emit("Removed from favorites")
+                } else {
+                    weatherRepo.addFavorite(favoriteModel)
+                    _favoriteEvent.emit("Added to favorites")
+                }
+            } catch (e: Exception) {
+                _favoriteEvent.emit("Failed: ${e.message}")
+            }
+        }
+    }
 }
 
-
-class HomeViewModelFactory() : ViewModelProvider.Factory {
+class HomeViewModelFactory(val context: Context) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        val weatherRepo = WeatherRepo()
+        val weatherRepo = WeatherRepo(context)
         return HomeViewModel(weatherRepo) as T
     }
 }
