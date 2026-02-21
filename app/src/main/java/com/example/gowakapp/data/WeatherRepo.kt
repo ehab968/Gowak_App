@@ -28,7 +28,7 @@ class WeatherRepo(context: Context) {
     suspend fun removeFavorite(id: Int) =
         localDataSource.deleteFavorite(id)
 
-    fun getAllFavorites() = localDataSource.getAllFavorites()
+    fun getAllFavorites(): Flow<List<FavoriteModel>> = localDataSource.getAllFavorites()
 
     fun getFavorite(lat: Double, lon: Double): Flow<FavoriteModel> {
         return localDataSource.getFavorite(lat, lon)
