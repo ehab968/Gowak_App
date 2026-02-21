@@ -23,9 +23,9 @@ import com.example.gowakapp.ui.theme.AppTextStyles
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun FeelsLikeRow(forecastItem: ForecastItem) {
+fun FeelsLikeRow(hourlyItem: ForecastItem) {
     val time = rememberCurrentTime()
-    val iconCode = forecastItem.weather.first().icon
+    val iconCode = hourlyItem.weather.first().icon
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -45,8 +45,8 @@ fun FeelsLikeRow(forecastItem: ForecastItem) {
         ) {
 
             CustomColumn(
-                text1 = forecastItem.weather.first().main,
-                text2 = "Feels like: ${forecastItem.main.feelsLike.toInt()}°",
+                text1 = hourlyItem.weather.first().main,
+                text2 = "Feels like: ${hourlyItem.main.feelsLike.toInt()}°",
             )
 
             Spacer(modifier = Modifier.weight(1f))
