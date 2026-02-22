@@ -18,7 +18,8 @@ import com.example.gowakapp.data.model.FavoriteModel
 fun FavLazyColumn(
     favList: List<FavoriteModel>,
     removeFavorite: ((Int) -> Unit),
-    navController: NavHostController
+    navController: NavHostController,
+    onFavoriteClick: (Double, Double) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -35,7 +36,10 @@ fun FavLazyColumn(
                     removeFavorite(favItem.id)
                 }
             }
-            SwipeBox(dismissState, favItem)
+            SwipeBox(
+                dismissState, favItem,
+                onClick = { onFavoriteClick(favItem.latitude, favItem.longitude) },
+            )
         }
     }
 }

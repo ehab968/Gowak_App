@@ -1,6 +1,7 @@
 package com.example.gowakapp.presentation.favorite.ui.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,12 +24,15 @@ import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
-fun WeatherImageCard(favItem: FavoriteModel) {
+fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit) {
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(200.dp)
+            .clickable {
+                onClick()
+            }
     ) {
 
         Image(

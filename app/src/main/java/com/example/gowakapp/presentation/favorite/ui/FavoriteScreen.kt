@@ -23,7 +23,8 @@ fun FavoriteScreen(
     navController: NavHostController,
     viewModel: FavoriteViewModel,
     state: FavoriteState,
-    snackBarHostState: SnackbarHostState
+    snackBarHostState: SnackbarHostState,
+    onFavoriteClick: (Double, Double) -> Unit
 ) {
 
     Column {
@@ -42,7 +43,8 @@ fun FavoriteScreen(
                     FavLazyColumn(
                         favList = state.data,
                         removeFavorite = { id -> viewModel.removeFavorite(id) },
-                        navController = navController
+                        navController = navController,
+                        onFavoriteClick = onFavoriteClick
                     )
                 }
             }

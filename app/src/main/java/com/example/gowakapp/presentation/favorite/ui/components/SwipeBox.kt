@@ -6,7 +6,11 @@ import androidx.compose.runtime.Composable
 import com.example.gowakapp.data.model.FavoriteModel
 
 @Composable
-fun SwipeBox(dismissState: SwipeToDismissBoxState, favItem: FavoriteModel) {
+fun SwipeBox(
+    dismissState: SwipeToDismissBoxState,
+    favItem: FavoriteModel,
+    onClick: () -> Unit
+) {
     SwipeToDismissBox(
         state = dismissState,
         enableDismissFromEndToStart = true,
@@ -16,7 +20,7 @@ fun SwipeBox(dismissState: SwipeToDismissBoxState, favItem: FavoriteModel) {
         },
 
         content = {
-            WeatherImageCard(favItem)
+            WeatherImageCard(favItem, onClick)
         }
     )
 }

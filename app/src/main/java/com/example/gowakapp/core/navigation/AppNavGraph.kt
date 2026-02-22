@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -48,8 +49,8 @@ fun AppNavGraph(
             val context = LocalContext.current.applicationContext
             val factory = HomeViewModelFactory(context)
             val viewModel = viewModel<HomeViewModel>(factory = factory)
-            val hourlyState = viewModel.hourlyState.collectAsState()
-            val dailyState = viewModel.dailyState.collectAsState()
+            val hourlyState = viewModel.hourlyState.collectAsStateWithLifecycle()
+            val dailyState = viewModel.dailyState.collectAsStateWithLifecycle()
             val isFavorite = viewModel.isFavorite.collectAsState().value
             HomeScreen(
                 navController = navController,
@@ -87,13 +88,25 @@ fun AppNavGraph(
             val context = LocalContext.current.applicationContext
             val factory = FavoriteViewModelFactory(context)
             val viewModel = viewModel<FavoriteViewModel>(factory = factory)
-            val state = viewModel.favoriteState.collectAsState()
+            val state = viewModel.favoriteState.collectAsStateWithLifecycle()
 
+            val navBackStackEntry by navController.currentBackStackEntryAsState()
+            val parentEntry = remember(navBackStackEntry) {
+                navController.getBackStackEntry(AppScreens.Home)
+            }
+            val homeViewModel = viewModel<HomeViewModel>(parentEntry)
             FavoriteScreen(
                 navController = navController,
                 viewModel = viewModel,
                 state = state.value,
-                snackBarHostState = snackBarHostState
+                snackBarHostState = snackBarHostState,
+                onFavoriteClick = { lat, lon ->
+                    homeViewModel.loadWeather(lat, lon)
+                    navController.popBackStack(
+                        route = AppScreens.Home,
+                        inclusive = false
+                    )
+                }
             )
         }
 
