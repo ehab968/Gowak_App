@@ -5,18 +5,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
-fun HomeBar(onReloadClick: () -> Unit, onLocationClick: () -> Unit) {
+fun HomeBar(onReloadClick: () -> Unit, onFavoriteClick: () -> Unit, isFav: Boolean) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -25,10 +25,10 @@ fun HomeBar(onReloadClick: () -> Unit, onLocationClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         HomeBarBox(
-            Icons.Outlined.LocationOn,
-            onClick = onLocationClick
+            if (isFav) Icons.Default.Favorite else Icons.Outlined.FavoriteBorder,
+            onClick = onFavoriteClick
         )
-        Text("Gowak", style = AppTextStyles.font14WhiteSemiBold.copy(fontSize = 28.sp))
+        Text("Gowak", style = AppTextStyles.font28WhiteSemiBold)
         HomeBarBox(Icons.Filled.Refresh, onClick = onReloadClick)
     }
 }

@@ -22,7 +22,9 @@ fun HomeScreenBody(
     hourlyForecastResponse: HourlyForecastResponse? = null,
     dailyForecastResponse: DailyForecastResponse,
     onReloadClick: () -> Unit,
-    onLocationClick: () -> Unit
+    onFavoriteClick: () -> Unit,
+    isFav: Boolean,
+    onMapClick: () -> Unit
 ) {
 
     Box(Modifier.fillMaxSize()) {
@@ -33,7 +35,7 @@ fun HomeScreenBody(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.height(24.dp))
-            HomeBar(onReloadClick = onReloadClick, onLocationClick = onLocationClick)
+            HomeBar(onReloadClick = onReloadClick, onFavoriteClick = onFavoriteClick, isFav = isFav)
             Spacer(modifier = Modifier.height(24.dp))
             TemperatureSection(
                 hourlyForecastResponse!!.forecastList[0],
@@ -50,6 +52,6 @@ fun HomeScreenBody(
             OtherCitiesSection()
             Spacer(modifier = Modifier.height(80.dp))
         }
-        MapFloatingButton(onLocationClick)
+        MapFloatingButton(onMapClick)
     }
 }

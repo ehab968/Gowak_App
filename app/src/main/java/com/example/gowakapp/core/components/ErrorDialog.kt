@@ -8,8 +8,10 @@ import androidx.compose.runtime.Composable
 @Composable
 fun ErrorDialog(
     message: String,
-    onRetry: () -> Unit,
-    onDismiss: () -> Unit
+    confirmButtonText: String = "",
+    dismissButtonText: String = "",
+    onRetry: () -> Unit = {},
+    onDismiss: () -> Unit = {}
 ) {
 
     AlertDialog(
@@ -22,12 +24,12 @@ fun ErrorDialog(
         },
         confirmButton = {
             TextButton(onClick = onRetry) {
-                Text("Retry")
+                Text(confirmButtonText)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(dismissButtonText)
             }
         }
     )

@@ -19,19 +19,19 @@ import com.example.gowakapp.ui.theme.AppTextStyles
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-public fun TemperatureSection(forecastItem: ForecastItem, dailyItem: DailyItem, city: City) {
+public fun TemperatureSection(hourlyItem: ForecastItem, dailyItem: DailyItem, city: City) {
     val sunsetTime = formatTime(city.sunset)
     val sunriseTime = formatTime(city.sunrise)
 
-    FeelsLikeRow(forecastItem)
+    FeelsLikeRow(hourlyItem)
 
     Spacer(modifier = Modifier.height(16.dp))
 
     Text(city.name, style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp))
-    Text(" ${forecastItem.main.temperature.toInt()}°", style = AppTextStyles.TemperatureStyle)
+    Text(" ${hourlyItem.main.temperature.toInt()}°", style = AppTextStyles.TemperatureStyle)
     Text(
         text = "H: ${dailyItem.temp.max.toInt()}° " +
-                " L: ${forecastItem.main.minTemperature.toInt()}°",
+                " L: ${dailyItem.temp.min.toInt()}°",
         style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp),
     )
     Spacer(modifier = Modifier.height(4.dp))
