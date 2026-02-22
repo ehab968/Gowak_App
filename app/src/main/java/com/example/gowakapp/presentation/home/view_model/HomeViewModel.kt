@@ -30,12 +30,12 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
 
     val dailyState: StateFlow<HomeUiState<DailyForecastResponse>> = _dailyState
 
-    private val _currentLocation = MutableStateFlow<Pair<Double, Double>?>(null)
+    private val _currentCityId = MutableStateFlow<Int?>(null)
     val currentFavorite: StateFlow<FavoriteModel?> =
-        _currentLocation
+        _currentCityId
             .filterNotNull()
-            .flatMapLatest { (lat, lon) ->
-                weatherRepo.getFavorite(lat, lon)
+            .flatMapLatest { id ->
+                weatherRepo.getFavoriteById(id)
             }
             .stateIn(
                 viewModelScope,
@@ -61,7 +61,7 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
     fun loadWeather(lat: Double, lon: Double) {
         currentLat = lat
         currentLon = lon
-        _currentLocation.value = Pair(lat, lon)
+
 
         viewModelScope.launch {
             _hourlyState.value = HomeUiState.Loading
@@ -71,7 +71,9 @@ class HomeViewModel(val weatherRepo: WeatherRepo) : ViewModel() {
                 val hourlyData = weatherRepo.getHourlyForecast(lat, lon)
                 val dailyData = weatherRepo.getDailyForecast(lat, lon)
 
+                _currentCityId.value = dailyData.city.id
                 favoriteModel = FavoriteModel(
+                    id = dailyData.city.id,
                     latitude = lat,
                     longitude = lon,
                     name = dailyData.city.name,

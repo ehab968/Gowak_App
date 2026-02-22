@@ -15,6 +15,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.gowakapp.presentation.favorite.ui.FavoriteScreen
+import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModel
+import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModelFactory
 import com.example.gowakapp.presentation.home.ui.HomeScreen
 import com.example.gowakapp.presentation.home.view_model.HomeViewModel
 import com.example.gowakapp.presentation.home.view_model.HomeViewModelFactory
@@ -82,7 +84,17 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Favorites> {
-            FavoriteScreen()
+            val context = LocalContext.current.applicationContext
+            val factory = FavoriteViewModelFactory(context)
+            val viewModel = viewModel<FavoriteViewModel>(factory = factory)
+            val state = viewModel.favoriteState.collectAsState()
+
+            FavoriteScreen(
+                navController = navController,
+                viewModel = viewModel,
+                state = state.value,
+                snackBarHostState = snackBarHostState
+            )
         }
 
         composable<AppScreens.Settings> {

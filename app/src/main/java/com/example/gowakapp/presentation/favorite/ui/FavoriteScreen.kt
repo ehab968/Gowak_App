@@ -1,57 +1,68 @@
 package com.example.gowakapp.presentation.favorite.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.SwipeToDismissBoxValue
-import androidx.compose.material3.rememberSwipeToDismissBoxState
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.gowakapp.presentation.favorite.ui.components.SwipeBox
+import androidx.navigation.NavHostController
+import com.example.gowakapp.core.components.ErrorDialog
+import com.example.gowakapp.core.components.LoadingState
+import com.example.gowakapp.presentation.favorite.ui.components.FavLazyColumn
+import com.example.gowakapp.presentation.favorite.ui.components.FavoriteTopBar
+import com.example.gowakapp.presentation.favorite.ui.components.NoFavScreen
+import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModel
+import com.example.gowakapp.presentation.home.view_model.FavoriteState
 
 @Composable
-fun FavoriteScreen() {
+fun FavoriteScreen(
+    navController: NavHostController,
+    viewModel: FavoriteViewModel,
+    state: FavoriteState,
+    snackBarHostState: SnackbarHostState
+) {
 
-    var weatherList by remember {
-        mutableStateOf(List(7) { it })
-    }
+    Column {
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(24.dp),
-        contentPadding = PaddingValues(16.dp)
-    ) {
+        FavoriteTopBar()
+        Spacer(modifier = Modifier.height(18.dp))
+        when (state) {
+            is FavoriteState.Loading -> {
+                LoadingState()
+            }
 
-        items(
-            items = weatherList,
-            key = { it }
-        ) { item ->
-
-            val dismissState = rememberSwipeToDismissBoxState()
-
-            LaunchedEffect(dismissState.currentValue) {
-                if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) {
-                    weatherList = weatherList - item
+            is FavoriteState.Success -> {
+                if (state.data.isEmpty()) {
+                    NoFavScreen()
+                } else {
+                    FavLazyColumn(
+                        favList = state.data,
+                        removeFavorite = { id -> viewModel.removeFavorite(id) },
+                        navController = navController
+                    )
                 }
             }
 
-            SwipeBox(dismissState)
+            is FavoriteState.Error -> {
+                ErrorDialog(message = state.message, dismissButtonText = "Ok", onDismiss = {})
+            }
         }
     }
-}
 
 
-@Preview(showBackground = true)
-@Composable
-fun FavoriteScreenPreview() {
-    FavoriteScreen()
+    LaunchedEffect(key1 = viewModel.favoriteEvent) {
+        viewModel.favoriteEvent.collect { eventMessage ->
+            snackBarHostState.showSnackbar(
+                message = eventMessage,
+                duration = SnackbarDuration.Short,
+                actionLabel = "Dismiss"
+            )
+        }
+    }
+
 }
+

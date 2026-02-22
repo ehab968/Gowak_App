@@ -17,11 +17,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.example.gowakapp.R
+import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
-fun WeatherImageCard() {
+fun WeatherImageCard(favItem: FavoriteModel) {
 
     Box(
         modifier = Modifier
@@ -34,7 +36,7 @@ fun WeatherImageCard() {
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.FillBounds,
-            alpha = 0.6f
+            alpha = 0.7f
         )
 
         Column(
@@ -43,13 +45,13 @@ fun WeatherImageCard() {
                 .padding(20.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("19°", style = AppTextStyles.TemperatureStyle)
+            Text("${favItem.temperature.toInt()}°", style = AppTextStyles.TemperatureStyle)
 
 
             Column {
 
                 Text(
-                    "H:24°  L:18°",
+                    "H:${favItem.high.toInt()}°  L:${favItem.low.toInt()}°",
                     style = AppTextStyles.font16SemiWhiteSemiBold
                 )
                 Row(
@@ -57,10 +59,10 @@ fun WeatherImageCard() {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Bengaluru, India", style = AppTextStyles.font18WhiteSemiBold)
+                    Text(favItem.name, style = AppTextStyles.font18WhiteSemiBold)
 
                     Text(
-                        text = "Mid Rain",
+                        text = favItem.description,
                         style = AppTextStyles.font16SemiWhiteSemiBold
                     )
                 }
@@ -68,12 +70,14 @@ fun WeatherImageCard() {
 
 
         }
-        Image(
-            painter = painterResource(id = R.drawable.cloud_rain),
+        AsyncImage(
+            model = "https://openweathermap.org/img/wn/${favItem.weatherIcon}@2x.png",
             contentDescription = null,
             modifier = Modifier
                 .size(120.dp)
-                .align(alignment = Alignment.TopEnd)
+                .align(Alignment.TopEnd),
+            error = painterResource(R.drawable.rainy_weather),
+            fallback = painterResource(R.drawable.rainy_weather)
         )
     }
 }

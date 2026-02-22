@@ -18,10 +18,8 @@ interface FavoriteDao {
     @Query("DELETE FROM favorites WHERE id = :id")
     suspend fun deleteFavorite(id: Int)
 
-    @Query(
-        "SELECT * FROM favorites WHERE latitude = :lat AND longitude = :lon LIMIT 1"
-    )
-    fun getFavorite(lat: Double, lon: Double): Flow<FavoriteModel>
+    @Query("SELECT * FROM favorites WHERE id = :id")
+    fun getFavoriteById(id: Int): Flow<FavoriteModel>
 
     @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE latitude = :lat AND longitude = :lon)")
     fun isFavorite(lat: Double, lon: Double): Flow<Boolean>

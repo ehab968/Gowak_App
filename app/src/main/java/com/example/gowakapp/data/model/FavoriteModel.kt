@@ -6,8 +6,8 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "favorites")
 data class FavoriteModel(
 
-    @PrimaryKey(autoGenerate = true)
-    val id: Int = 0,
+    @PrimaryKey
+    val id: Int,
 
     val name: String,
 
@@ -23,5 +23,5 @@ data class FavoriteModel(
 
     val description: String,
 
-    val weatherIcon: String
+    val weatherIcon: String?
 )

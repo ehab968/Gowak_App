@@ -42,6 +42,12 @@ object AppTextStyles {
         fontWeight = FontWeight.SemiBold,
         color = ColorManager.White,
     )
+    val font28WhiteSemiBold = TextStyle(
+        fontFamily = AppFontFamily,
+        fontSize = 28.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = ColorManager.White,
+    )
     val font16WhiteSemiBold = TextStyle(
         fontFamily = AppFontFamily,
         fontSize = 16.sp,

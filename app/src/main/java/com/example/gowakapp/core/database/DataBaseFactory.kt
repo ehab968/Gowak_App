@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import com.example.gowakapp.data.datasource.local.FavoriteDao
 import com.example.gowakapp.data.model.FavoriteModel
 
-@Database(entities = [FavoriteModel::class], version = 3)
+@Database(entities = [FavoriteModel::class], version = 6)
 abstract class FavoriteWeatherDataBase : RoomDatabase() {
     abstract fun favoriteDao(): FavoriteDao
 

@@ -21,8 +21,8 @@ class WeatherLocalDataSource(context: Context) {
         return favoriteDao.getAllFavorites()
     }
 
-    fun getFavorite(lat: Double, lon: Double): Flow<FavoriteModel> {
-        return favoriteDao.getFavorite(lat, lon)
+    fun getFavoriteById(id: Int): Flow<FavoriteModel> {
+        return favoriteDao.getFavoriteById(id)
     }
 
     fun isFavorite(lat: Double, lon: Double): Flow<Boolean> {

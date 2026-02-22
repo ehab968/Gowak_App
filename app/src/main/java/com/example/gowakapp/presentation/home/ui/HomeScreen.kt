@@ -67,15 +67,21 @@ fun HomeScreen(
 
 
         hourlyState is HomeUiState.Error -> {
-            ErrorDialog(message = hourlyState.message, onDismiss = {}, onRetry = {
-                viewModel.reloadWeather()
-            })
+            ErrorDialog(
+                message = hourlyState.message,
+                onRetry = { viewModel.reloadWeather() },
+                confirmButtonText = "Retry",
+                dismissButtonText = "cancel",
+            )
         }
 
         dailyState is HomeUiState.Error -> {
-            ErrorDialog(message = dailyState.message, onDismiss = {}, onRetry = {
-                viewModel.reloadWeather()
-            })
+            ErrorDialog(
+                message = dailyState.message,
+                onRetry = { viewModel.reloadWeather() },
+                confirmButtonText = "Retry",
+                dismissButtonText = "cancel",
+            )
         }
 
         else -> LoadingState()
@@ -83,7 +89,7 @@ fun HomeScreen(
 
     LaunchedEffect(viewModel.favoriteEvent) {
         viewModel.favoriteEvent.collect { message ->
-            val result = snackBarHostState.showSnackbar(
+            snackBarHostState.showSnackbar(
                 message = message,
                 actionLabel = "Ok",
                 duration = SnackbarDuration.Short
