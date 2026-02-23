@@ -28,7 +28,7 @@ public fun TemperatureSection(hourlyItem: ForecastItem, dailyItem: DailyItem, ci
     Spacer(modifier = Modifier.height(16.dp))
 
     Text(city.name, style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp))
-    Text(" ${hourlyItem.main.temperature.toInt()}°", style = AppTextStyles.TemperatureStyle)
+    Text(" ${hourlyItem.main.temperature.toInt()}°", style = AppTextStyles.font72WhiteBold)
     Text(
         text = "H: ${dailyItem.temp.max.toInt()}° " +
                 " L: ${dailyItem.temp.min.toInt()}°",

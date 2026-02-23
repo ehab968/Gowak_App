@@ -10,10 +10,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.example.gowakapp.core.components.AppTopBar
 import com.example.gowakapp.core.components.ErrorDialog
 import com.example.gowakapp.core.components.LoadingState
 import com.example.gowakapp.presentation.favorite.ui.components.FavLazyColumn
-import com.example.gowakapp.presentation.favorite.ui.components.FavoriteTopBar
 import com.example.gowakapp.presentation.favorite.ui.components.NoFavScreen
 import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModel
 import com.example.gowakapp.presentation.home.view_model.FavoriteState
@@ -29,7 +29,7 @@ fun FavoriteScreen(
 
     Column {
 
-        FavoriteTopBar()
+        AppTopBar(text = "Favorites")
         Spacer(modifier = Modifier.height(18.dp))
         when (state) {
             is FavoriteState.Loading -> {

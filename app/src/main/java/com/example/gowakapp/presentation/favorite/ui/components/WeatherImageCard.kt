@@ -49,7 +49,7 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit) {
                 .padding(20.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("${favItem.temperature.toInt()}°", style = AppTextStyles.TemperatureStyle)
+            Text("${favItem.temperature.toInt()}°", style = AppTextStyles.font72WhiteBold)
 
 
             Column {

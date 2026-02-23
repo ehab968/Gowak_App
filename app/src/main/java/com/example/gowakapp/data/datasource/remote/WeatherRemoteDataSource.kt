@@ -8,17 +8,31 @@ class WeatherRemoteDataSource {
 
     private val apiService = RetrofitFactory.apiService
 
-    suspend fun getHourlyForecast(lat: Double, lon: Double): HourlyForecastResponse {
+    suspend fun getHourlyForecast(
+        lat: Double,
+        lon: Double,
+        units: String,
+        language: String
+    ): HourlyForecastResponse {
         return apiService.getHourlyForecast(
             latitude = lat,
-            longitude = lon
+            longitude = lon,
+            units = units,
+            language = language
         )
     }
 
-    suspend fun getDailyForecast(lat: Double, lon: Double): DailyForecastResponse {
+    suspend fun getDailyForecast(
+        lat: Double,
+        lon: Double,
+        units: String,
+        language: String
+    ): DailyForecastResponse {
         return apiService.getDailyForecast(
             lat = lat,
-            lon = lon
+            lon = lon,
+            units = units,
+            language = language
         )
     }
 }

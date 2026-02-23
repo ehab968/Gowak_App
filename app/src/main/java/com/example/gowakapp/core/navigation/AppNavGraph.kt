@@ -4,7 +4,6 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -22,6 +21,9 @@ import com.example.gowakapp.presentation.home.ui.HomeScreen
 import com.example.gowakapp.presentation.home.view_model.HomeViewModel
 import com.example.gowakapp.presentation.home.view_model.HomeViewModelFactory
 import com.example.gowakapp.presentation.map.MapScreen
+import com.example.gowakapp.presentation.setting.ui.SettingsScreen
+import com.example.gowakapp.presentation.setting.viewmodel.SettingsViewModel
+import com.example.gowakapp.presentation.setting.viewmodel.SettingsViewModelFactory
 import com.example.gowakapp.presentation.splash.ui.SplashScreen
 
 
@@ -51,7 +53,7 @@ fun AppNavGraph(
             val viewModel = viewModel<HomeViewModel>(factory = factory)
             val hourlyState = viewModel.hourlyState.collectAsStateWithLifecycle()
             val dailyState = viewModel.dailyState.collectAsStateWithLifecycle()
-            val isFavorite = viewModel.isFavorite.collectAsState().value
+            val isFavorite = viewModel.isFavorite.collectAsStateWithLifecycle()
             HomeScreen(
                 navController = navController,
                 snackBarHostState = snackBarHostState,
@@ -59,7 +61,7 @@ fun AppNavGraph(
                 hourlyState = hourlyState.value,
                 dailyState = dailyState.value,
                 onReloadClick = { viewModel.reloadWeather() },
-                isFav = isFavorite,
+                isFav = isFavorite.value,
                 onFavoriteClick = { viewModel.toggleFavorite() }
             )
         }
@@ -111,7 +113,16 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Settings> {
-//            SettingsScreen()
+            val context = LocalContext.current.applicationContext
+            val factory = SettingsViewModelFactory(context)
+            val viewModel = viewModel<SettingsViewModel>(factory = factory)
+            val units by viewModel.units.collectAsStateWithLifecycle()
+            val language by viewModel.language.collectAsStateWithLifecycle()
+            SettingsScreen(
+                viewModel = viewModel,
+                units = units,
+                language = language
+            )
         }
 
         composable<AppScreens.Alerts> {

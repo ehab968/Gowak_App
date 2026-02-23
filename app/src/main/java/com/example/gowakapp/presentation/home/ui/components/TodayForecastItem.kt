@@ -55,7 +55,7 @@ fun TodayForecastItem(
 
 
         Box(
-            modifier = Modifier.width(40.dp),
+            modifier = Modifier.width(45.dp),
             contentAlignment = Alignment.CenterEnd
         ) {
             Text(
@@ -79,8 +79,8 @@ fun TodayForecastItem(
         )
 
         Box(
-            modifier = Modifier.width(40.dp),
-            contentAlignment = Alignment.CenterEnd
+            modifier = Modifier.width(45.dp),
+            contentAlignment = Alignment.Center
         ) {
             Text(
                 "${dayMax.toInt()}°",
