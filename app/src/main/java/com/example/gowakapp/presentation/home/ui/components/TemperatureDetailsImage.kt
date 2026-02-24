@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
 
@@ -13,9 +14,9 @@ fun TemperatureDetailsImage(title: String) {
     Image(
         painterResource(
             id = when (title) {
-                "Precipitation" -> R.drawable.preciption_image
-                "Wind Speed" -> R.drawable.wind_speed_img
-                "Humidity" -> R.drawable.humidity_img
+                stringResource(R.string.pressure) -> R.drawable.ic_pressure
+                stringResource(R.string.wind_speed) -> R.drawable.ic_wind
+                stringResource(R.string.humidity) -> R.drawable.ic_hummidity
                 else -> R.drawable.preciption_image
             }
         ),

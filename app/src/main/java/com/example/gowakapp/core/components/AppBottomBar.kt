@@ -7,6 +7,8 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -17,7 +19,7 @@ import com.example.gowakapp.ui.theme.GowakAppTheme
 
 @Composable
 fun AppBottomBar(navController: NavHostController) {
-
+    val context = LocalContext.current
     val items = listOf(
         BottomNavItem.Home,
         BottomNavItem.Favorite,
@@ -46,11 +48,11 @@ fun AppBottomBar(navController: NavHostController) {
                 icon = {
                     Icon(
                         imageVector = item.icon,
-                        contentDescription = item.label
+                        contentDescription = stringResource(item.labelStringRes)
                     )
                 },
                 label = {
-                    Text(text = item.label)
+                    Text(text = stringResource(item.labelStringRes))
                 },
                 alwaysShowLabel = false,
                 colors = NavigationBarItemDefaults.colors(

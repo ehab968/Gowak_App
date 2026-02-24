@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
 import com.example.gowakapp.core.components.AppCustomBox
@@ -25,21 +26,24 @@ fun TemperatureBox(
             .padding(horizontal = 16.dp)
     ) {
         Column(Modifier.padding(bottom = 8.dp)) {
-            BoxTitle(boxTitle = "Temp Unit", iconId = R.drawable.ic_temprature)
+            BoxTitle(
+                boxTitle = stringResource(id = R.string.temperature_unit),
+                iconId = R.drawable.ic_temprature
+            )
 
             Column(horizontalAlignment = Alignment.Start) {
                 RadioButtonItem(
-                    "Celsius °C",
+                    stringResource(id = R.string.celsius),
                     selected = celsiusSelected,
                     onClick = onCelsiusClick
                 )
                 RadioButtonItem(
-                    "Fahrenheit °F",
+                    stringResource(id = R.string.fahrenheit),
                     selected = fahrenheitSelected,
                     onClick = onFahrenheitClick
                 )
                 RadioButtonItem(
-                    "Kelvin °K",
+                    stringResource(id = R.string.kelvin),
                     selected = kelvinSelected,
                     onClick = onKelvinClick
                 )

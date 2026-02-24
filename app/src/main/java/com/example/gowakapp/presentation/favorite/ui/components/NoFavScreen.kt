@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
@@ -32,19 +33,19 @@ fun NoFavScreen() {
             Image(
                 modifier = Modifier.fillMaxSize(),
                 painter = painterResource(id = R.drawable.no_fav_picturee),
-                contentDescription = "No Internet"
+                contentDescription = stringResource(R.string.no_internet)
             )
         }
 
         Text(
-            text = "No Favorites Yet",
+            text = stringResource(R.string.no_favorites_yet),
             style = AppTextStyles.font24WhiteSemiBold
         )
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Start adding your favorite items to see them here.",
+            text = stringResource(R.string.start_adding_your_favorite_items_to_see_them_here),
             style = AppTextStyles.font14SemiWhiteSemiBold.copy(
                 fontWeight = FontWeight.Normal
             )

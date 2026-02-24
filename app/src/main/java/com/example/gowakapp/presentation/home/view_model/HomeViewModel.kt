@@ -5,6 +5,8 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.gowakapp.R
+import com.example.gowakapp.core.utils.AppConstants
 import com.example.gowakapp.data.WeatherRepo
 import com.example.gowakapp.data.datastore.SettingsDataStore
 import com.example.gowakapp.data.model.DailyForecastResponse
@@ -47,6 +49,13 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
                 null
             )
 
+
+    val windUnitState = dataStore.windUnitFlow.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        AppConstants.METER_SEC
+    )
+
     val isFavorite: StateFlow<Boolean> =
         currentFavorite
             .map { it != null }
@@ -55,7 +64,7 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
                 SharingStarted.WhileSubscribed(5000),
                 false
             )
-    private val _favoriteEvent = MutableSharedFlow<String>()
+    private val _favoriteEvent = MutableSharedFlow<Int>()
     val favoriteEvent = _favoriteEvent
 
     private var currentLat: Double? = null
@@ -144,13 +153,13 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
 
                 if (favorite != null) {
                     weatherRepo.removeFavorite(favorite.id)
-                    _favoriteEvent.emit("Removed from favorites")
+                    _favoriteEvent.emit(R.string.removed_from_favorites)
                 } else {
                     weatherRepo.addFavorite(favoriteModel)
-                    _favoriteEvent.emit("Added to favorites")
+                    _favoriteEvent.emit(R.string.added_to_favorites)
                 }
             } catch (e: Exception) {
-                _favoriteEvent.emit("Failed: ${e.message}")
+                _favoriteEvent.emit(R.string.failed_to_remove_favorite)
             }
         }
     }

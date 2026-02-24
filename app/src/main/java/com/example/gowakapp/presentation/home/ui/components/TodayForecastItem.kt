@@ -12,8 +12,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.gowakapp.R
+import com.example.gowakapp.core.utils.formatNumber
+import com.example.gowakapp.core.utils.formatTemperature
 import com.example.gowakapp.core.utils.getDayNameFromTimestamp
 import com.example.gowakapp.data.model.DailyItem
 import com.example.gowakapp.ui.theme.AppTextStyles
@@ -30,12 +35,15 @@ fun TodayForecastItem(
     val dayName = getDayNameFromTimestamp(dailyItem.dt)
     val dayMin = dailyItem.temp.min
     val dayMax = dailyItem.temp.max
+    val locale = LocalConfiguration.current.locales[0]
+    val dayMinFormat = formatNumber(dayMin.toInt(), locale)
+    val dayMaxFormat = formatNumber(dayMax.toInt(), locale)
     val iconCode = dailyItem.weather.first().icon
 
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(modifier = Modifier.width(70.dp)) {
             Text(
-                text = if (isToday) "Today" else dayName,
+                text = if (isToday) stringResource(R.string.today) else dayName,
                 style = AppTextStyles.font18WhiteSemiBold
             )
         }
@@ -59,7 +67,7 @@ fun TodayForecastItem(
             contentAlignment = Alignment.CenterEnd
         ) {
             Text(
-                "${dayMin.toInt()}°",
+                text = formatTemperature(dayMinFormat),
                 style = AppTextStyles.font18WhiteSemiBold.copy(
                     color = ColorManager.White.copy(alpha = 0.5f)
                 )
@@ -83,7 +91,7 @@ fun TodayForecastItem(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                "${dayMax.toInt()}°",
+                text = formatTemperature(dayMaxFormat),
                 style = AppTextStyles.font18WhiteSemiBold
             )
         }
