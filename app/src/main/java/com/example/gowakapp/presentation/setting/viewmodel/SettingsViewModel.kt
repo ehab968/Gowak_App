@@ -1,31 +1,40 @@
 package com.example.gowakapp.presentation.setting.viewmodel
 
 import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.gowakapp.core.utils.AppConstants
 import com.example.gowakapp.data.datastore.SettingsDataStore
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class SettingsViewModel(private val settingsDataStore: SettingsDataStore) : ViewModel() {
-
-    val units = settingsDataStore.unitsFlow
+    val tempUnitsState = settingsDataStore.unitsFlow
         .stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(5000),
-            "metric"
+            AppConstants.METRIC
         )
 
-    val language = settingsDataStore.languageFlow
+    val languageState = settingsDataStore.languageFlow
         .stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(5000),
-            "en"
+            AppConstants.ENGLISH
         )
 
-    fun setUnits(newUnits: String) {
+    val windState = settingsDataStore.windUnitFlow
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5000),
+            AppConstants.METER_SEC
+        )
+
+    fun setTempUnits(newUnits: String) {
         viewModelScope.launch {
             settingsDataStore.saveUnits(newUnits)
         }
@@ -34,8 +43,17 @@ class SettingsViewModel(private val settingsDataStore: SettingsDataStore) : View
     fun setLanguage(newLanguage: String) {
         viewModelScope.launch {
             settingsDataStore.saveLanguage(newLanguage)
+            val localeList = LocaleListCompat.forLanguageTags(newLanguage)
+            AppCompatDelegate.setApplicationLocales(localeList)
         }
     }
+
+    fun setWindUnit(newUnit: String) {
+        viewModelScope.launch {
+            settingsDataStore.saveWindUnit(newUnit)
+        }
+    }
+
 }
 
 class SettingsViewModelFactory(

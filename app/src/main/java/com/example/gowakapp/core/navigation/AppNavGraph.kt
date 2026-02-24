@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -48,12 +49,13 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Home> {
-            val context = LocalContext.current.applicationContext
+            val context = LocalContext.current
             val factory = HomeViewModelFactory(context)
             val viewModel = viewModel<HomeViewModel>(factory = factory)
             val hourlyState = viewModel.hourlyState.collectAsStateWithLifecycle()
             val dailyState = viewModel.dailyState.collectAsStateWithLifecycle()
             val isFavorite = viewModel.isFavorite.collectAsStateWithLifecycle()
+            val windUnit = viewModel.windUnitState.collectAsStateWithLifecycle()
             HomeScreen(
                 navController = navController,
                 snackBarHostState = snackBarHostState,
@@ -62,7 +64,8 @@ fun AppNavGraph(
                 dailyState = dailyState.value,
                 onReloadClick = { viewModel.reloadWeather() },
                 isFav = isFavorite.value,
-                onFavoriteClick = { viewModel.toggleFavorite() }
+                onFavoriteClick = { viewModel.toggleFavorite() },
+                windUnit = windUnit.value
             )
         }
 
@@ -87,7 +90,7 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Favorites> {
-            val context = LocalContext.current.applicationContext
+            val context = LocalContext.current
             val factory = FavoriteViewModelFactory(context)
             val viewModel = viewModel<FavoriteViewModel>(factory = factory)
             val state = viewModel.favoriteState.collectAsStateWithLifecycle()
@@ -113,15 +116,17 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Settings> {
-            val context = LocalContext.current.applicationContext
+            val context = LocalContext.current
             val factory = SettingsViewModelFactory(context)
             val viewModel = viewModel<SettingsViewModel>(factory = factory)
-            val units by viewModel.units.collectAsStateWithLifecycle()
-            val language by viewModel.language.collectAsStateWithLifecycle()
+            val tempUnits by viewModel.tempUnitsState.collectAsState()
+            val language by viewModel.languageState.collectAsState()
+            val windUnit by viewModel.windState.collectAsState()
             SettingsScreen(
                 viewModel = viewModel,
-                units = units,
-                language = language
+                tempUnits = tempUnits,
+                language = language,
+                windUnit = windUnit
             )
         }
 
