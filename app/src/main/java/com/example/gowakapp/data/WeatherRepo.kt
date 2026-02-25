@@ -6,6 +6,7 @@ import com.example.gowakapp.data.datasource.remote.WeatherRemoteDataSource
 import com.example.gowakapp.data.model.DailyForecastResponse
 import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.data.model.HourlyForecastResponse
+import com.example.gowakapp.data.model.WeatherAlertEntity
 import kotlinx.coroutines.flow.Flow
 
 class WeatherRepo(context: Context) {
@@ -26,7 +27,7 @@ class WeatherRepo(context: Context) {
     }
 
 
-    // local data source functions
+    // fav data source functions
     suspend fun addFavorite(favoriteModel: FavoriteModel) =
         localDataSource.insertFavorite(favoriteModel)
 
@@ -42,4 +43,19 @@ class WeatherRepo(context: Context) {
     fun isFavorite(lat: Double, lon: Double): Flow<Boolean> {
         return localDataSource.isFavorite(lat, lon)
     }
+
+
+    // alert data source functions
+    suspend fun insertAlert(alert: WeatherAlertEntity) {
+        return localDataSource.insertAlert(alert)
+    }
+
+    suspend fun deleteAlert(alert: WeatherAlertEntity) {
+        localDataSource.deleteAlert(alert)
+    }
+
+    fun getAllAlerts(): Flow<List<WeatherAlertEntity>> {
+        return localDataSource.getAllAlerts()
+    }
+
 }
