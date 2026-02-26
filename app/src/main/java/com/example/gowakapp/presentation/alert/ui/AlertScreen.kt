@@ -1,0 +1,97 @@
+package com.example.gowakapp.presentation.alert.ui
+
+import android.os.Build
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.example.gowakapp.R
+import com.example.gowakapp.core.components.AppTopBar
+import com.example.gowakapp.core.components.LoadingState
+import com.example.gowakapp.presentation.alert.ui.components.AlarmFloatingButton
+import com.example.gowakapp.presentation.alert.ui.components.AlertScreenBody
+import com.example.gowakapp.presentation.alert.ui.components.NoAlertScreen
+import com.example.gowakapp.presentation.alert.ui.components.TimePickerBottomSheet
+import com.example.gowakapp.presentation.alert.ui.components.checkNotificationPerm
+import com.example.gowakapp.presentation.alert.viewmodel.AlarmViewModel
+import com.example.gowakapp.presentation.alert.viewmodel.AlertState
+
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@Composable
+fun AlertScreen(viewModel: AlarmViewModel) {
+    val context = LocalContext.current
+    var showSheet by remember { mutableStateOf(false) }
+    val notificationPermissionLauncher =
+        rememberLauncherForActivityResult(contract = ActivityResultContracts.RequestPermission())
+        { isGranted ->
+            if (isGranted) {
+                showSheet = true
+            } else {
+                Toast.makeText(context, "Notification permission required", Toast.LENGTH_SHORT)
+                    .show()
+            }
+        }
+    val state = viewModel.alertState.collectAsState().value
+
+
+
+    Column {
+        AppTopBar(text = stringResource(R.string.alerts))
+        Spacer(modifier = Modifier.height(18.dp))
+        Box(modifier = Modifier.fillMaxSize()) {
+            when (state) {
+                is AlertState.Loading -> {
+                    LoadingState()
+                }
+
+                is AlertState.Success -> {
+                    if (state.data.isEmpty()) {
+                        NoAlertScreen()
+                    } else {
+                        AlertScreenBody(state)
+                    }
+                }
+
+                is AlertState.Error -> {
+                    Toast.makeText(context, state.message, Toast.LENGTH_SHORT).show()
+                }
+            }
+            AlarmFloatingButton {
+                checkNotificationPerm(context, notificationPermissionLauncher) { showSheet = true }
+            }
+            if (showSheet) {
+                TimePickerBottomSheet(
+                    onDismiss = { showSheet = false },
+                    onAddClick = { startMillis, endMillis ->
+                        showSheet = false
+                        viewModel.addAlarm(
+                            startTime = startMillis,
+                            endTime = endMillis,
+                            message = "Alarm ⏰"
+                        )
+                    }
+                )
+            }
+        }
+    }
+}
+
+
+
+
+
