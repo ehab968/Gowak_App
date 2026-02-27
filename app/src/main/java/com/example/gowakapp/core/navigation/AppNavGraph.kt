@@ -15,6 +15,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.example.gowakapp.presentation.alert.ui.AlertScreen
+import com.example.gowakapp.presentation.alert.viewmodel.AlarmViewModel
+import com.example.gowakapp.presentation.alert.viewmodel.AlertViewModelFactory
 import com.example.gowakapp.presentation.favorite.ui.FavoriteScreen
 import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModel
 import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModelFactory
@@ -40,7 +43,7 @@ fun AppNavGraph(
 
     NavHost(
         navController = navController,
-        startDestination = AppScreens.Home,
+        startDestination = AppScreens.Alerts,
         modifier = modifier
     ) {
 
@@ -131,7 +134,10 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Alerts> {
-//            AlertsScreen()
+            val context = LocalContext.current
+            val factory = AlertViewModelFactory(context)
+            val viewModel = viewModel<AlarmViewModel>(factory = factory)
+            AlertScreen(viewModel)
         }
     }
 }

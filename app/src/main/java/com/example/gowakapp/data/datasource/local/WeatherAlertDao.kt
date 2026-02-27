@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface WeatherAlertDao {
     @Insert
-    suspend fun insertAlert(alert: WeatherAlertEntity)
+    suspend fun insertAlert(alert: WeatherAlertEntity): Long
 
     @Delete
     suspend fun deleteAlert(alert: WeatherAlertEntity)

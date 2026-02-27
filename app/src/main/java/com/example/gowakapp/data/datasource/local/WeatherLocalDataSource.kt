@@ -37,8 +37,8 @@ class WeatherLocalDataSource(context: Context) {
 
     // alert functions
 
-    suspend fun insertAlert(alert: WeatherAlertEntity) {
-        alertDao.insertAlert(alert)
+    suspend fun insertAlert(alert: WeatherAlertEntity): Long {
+        return alertDao.insertAlert(alert)
     }
 
     suspend fun deleteAlert(alert: WeatherAlertEntity) {

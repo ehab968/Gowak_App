@@ -46,7 +46,7 @@ class WeatherRepo(context: Context) {
 
 
     // alert data source functions
-    suspend fun insertAlert(alert: WeatherAlertEntity) {
+    suspend fun insertAlert(alert: WeatherAlertEntity): Long {
         return localDataSource.insertAlert(alert)
     }
 

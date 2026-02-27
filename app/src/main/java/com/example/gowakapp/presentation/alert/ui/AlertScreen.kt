@@ -1,6 +1,9 @@
 package com.example.gowakapp.presentation.alert.ui
 
+import android.Manifest
+import android.content.Intent
 import android.os.Build
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -27,7 +30,7 @@ import com.example.gowakapp.presentation.alert.ui.components.AlarmFloatingButton
 import com.example.gowakapp.presentation.alert.ui.components.AlertScreenBody
 import com.example.gowakapp.presentation.alert.ui.components.NoAlertScreen
 import com.example.gowakapp.presentation.alert.ui.components.TimePickerBottomSheet
-import com.example.gowakapp.presentation.alert.ui.components.checkNotificationPerm
+import com.example.gowakapp.presentation.alert.ui.components.hasNotificationPermission
 import com.example.gowakapp.presentation.alert.viewmodel.AlarmViewModel
 import com.example.gowakapp.presentation.alert.viewmodel.AlertState
 
@@ -42,9 +45,13 @@ fun AlertScreen(viewModel: AlarmViewModel) {
             if (isGranted) {
                 showSheet = true
             } else {
-                Toast.makeText(context, "Notification permission required", Toast.LENGTH_SHORT)
-                    .show()
+                val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                    putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                }
+                context.startActivity(intent)
             }
+            Toast.makeText(context, "Notification permission required", Toast.LENGTH_SHORT)
+                .show()
         }
     val state = viewModel.alertState.collectAsState().value
 
@@ -72,7 +79,14 @@ fun AlertScreen(viewModel: AlarmViewModel) {
                 }
             }
             AlarmFloatingButton {
-                checkNotificationPerm(context, notificationPermissionLauncher) { showSheet = true }
+
+                if (hasNotificationPermission(context)) {
+                    showSheet = true
+                } else {
+                    notificationPermissionLauncher.launch(
+                        Manifest.permission.POST_NOTIFICATIONS
+                    )
+                }
             }
             if (showSheet) {
                 TimePickerBottomSheet(

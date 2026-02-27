@@ -18,8 +18,8 @@ import com.example.gowakapp.core.components.ErrorDialog
 import com.example.gowakapp.core.components.LoadingState
 import com.example.gowakapp.presentation.favorite.ui.components.FavLazyColumn
 import com.example.gowakapp.presentation.favorite.ui.components.NoFavScreen
+import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteState
 import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModel
-import com.example.gowakapp.presentation.home.view_model.FavoriteState
 
 @Composable
 fun FavoriteScreen(

@@ -6,8 +6,9 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "weather_alerts")
 data class WeatherAlertEntity(
     @PrimaryKey(autoGenerate = true)
-    val id: Int = 0,
-    val timeInMillis: Long,
+    val id: Long = 0,
+    val startTime: Long,
+    val endTime: Long,
     val message: String,
     val isEnabled: Boolean = true
 )
