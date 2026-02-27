@@ -54,6 +54,10 @@ class WeatherRepo(context: Context) {
         localDataSource.deleteAlert(alert)
     }
 
+    suspend fun deleteAlertById(id: Long) {
+        localDataSource.deleteAlertById(id)
+    }
+
     fun getAllAlerts(): Flow<List<WeatherAlertEntity>> {
         return localDataSource.getAllAlerts()
     }

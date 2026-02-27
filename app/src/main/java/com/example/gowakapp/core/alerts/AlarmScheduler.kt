@@ -33,9 +33,11 @@ class AlarmScheduler(private val context: Context) {
             putExtra("weather_desc", weatherDesc)
             putExtra("temp", temp)
             putExtra("city", city)
+            putExtra("ALERT_ID", alertId)
         }
         val stopIntent = Intent(context, AlarmService::class.java).apply {
             action = AlarmService.ACTION_STOP
+            putExtra("ALERT_ID", alertId)
         }
 
         val startPending = PendingIntent.getBroadcast(

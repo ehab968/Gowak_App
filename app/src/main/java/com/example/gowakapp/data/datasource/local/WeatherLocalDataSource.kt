@@ -45,6 +45,10 @@ class WeatherLocalDataSource(context: Context) {
         alertDao.deleteAlert(alert)
     }
 
+    suspend fun deleteAlertById(id: Long) {
+        alertDao.deleteAlertById(id)
+    }
+
     fun getAllAlerts(): Flow<List<WeatherAlertEntity>> {
         return alertDao.getAllAlerts()
     }

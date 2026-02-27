@@ -6,7 +6,6 @@
     android:orientation="vertical"
     android:padding="20dp">
 
-    <!-- TITLE -->
     <TextView
         android:id="@+id/title"
         android:layout_width="wrap_content"
@@ -27,7 +26,6 @@
         android:textStyle="bold" />
 
 
-    <!-- WEATHER + TEMP -->
     <TextView
         android:id="@+id/weather_text"
         android:layout_width="wrap_content"
@@ -38,7 +36,6 @@
         android:textSize="18sp" />
 
 
-    <!-- STOP BUTTON -->
     <Button
         android:id="@+id/btn_stop"
         android:layout_width="match_parent"

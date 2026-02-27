@@ -13,12 +13,14 @@ class StartAlarmReceiver : BroadcastReceiver() {
         val weatherDesc = intent?.getStringExtra("weather_desc")
         val temp = intent?.getStringExtra("temp")
         val city = intent?.getStringExtra("city")
+        val alertId = intent?.getIntExtra("ALERT_ID", -1)
 
 
         val serviceIntent = Intent(context, AlarmService::class.java).apply {
             putExtra("weather_desc", weatherDesc)
             putExtra("temp", temp)
             putExtra("city", city)
+            putExtra("ALERT_ID", alertId)
         }
         context.startForegroundService(serviceIntent)
     }

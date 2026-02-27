@@ -14,10 +14,22 @@ import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import com.example.gowakapp.MainActivity
 import com.example.gowakapp.R
+import com.example.gowakapp.data.WeatherRepo
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class AlarmService : Service() {
+    private lateinit var repository: WeatherRepo
+    private var alertId: Int? = -1
+
     companion object {
         const val ACTION_STOP = "ACTION_STOP_ALARM"
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        repository = WeatherRepo(applicationContext)
     }
 
     private var mediaPlayer: MediaPlayer? = null
@@ -32,6 +44,7 @@ class AlarmService : Service() {
         val weatherDesc = intent?.getStringExtra("weather_desc") ?: ""
         val temp = intent?.getStringExtra("temp") ?: ""
         val city = intent?.getStringExtra("city") ?: ""
+        alertId = intent?.getIntExtra("ALERT_ID", -1)
 
         startForegroundNotification(weatherDesc, temp, city)
 
@@ -45,8 +58,14 @@ class AlarmService : Service() {
         mediaPlayer?.stop()
         mediaPlayer?.release()
         mediaPlayer = null
+
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
+        if (alertId != -1) {
+            CoroutineScope(Dispatchers.IO).launch {
+                repository.deleteAlertById(alertId!!.toLong())
+            }
+        }
     }
 
     override fun onDestroy() {
@@ -104,6 +123,10 @@ class AlarmService : Service() {
         remoteViews.setTextViewText(
             R.id.weather_text,
             "$weatherDesc • $temp°C"
+        )
+        remoteViews.setTextViewText(
+            R.id.city_name,
+            city
         )
 
         val notification = NotificationCompat.Builder(applicationContext, channelId)

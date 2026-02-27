@@ -15,6 +15,9 @@ interface WeatherAlertDao {
     @Delete
     suspend fun deleteAlert(alert: WeatherAlertEntity)
 
+    @Query("DELETE FROM weather_alerts WHERE id = :id")
+    suspend fun deleteAlertById(id: Long)
+
     @Query("SELECT * FROM weather_alerts")
     fun getAllAlerts(): Flow<List<WeatherAlertEntity>>
 }
