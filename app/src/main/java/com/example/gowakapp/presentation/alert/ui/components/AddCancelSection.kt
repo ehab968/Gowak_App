@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
 import com.example.gowakapp.ui.theme.ColorManager
@@ -43,12 +44,12 @@ fun AddCancelSection(
 
     if (startTime != null && isInPast(startTime)) {
         Text(
-            text = "Start time cannot be in the past",
+            text = stringResource(R.string.start_time_cannot_be_in_the_past),
             color = Color.Red
         )
     } else if (startTime != null && endTime != null && endTime <= startTime) {
         Text(
-            text = "End time must be after start time",
+            text = stringResource(R.string.end_time_must_be_after_start_time),
             color = Color.Red
         )
     }

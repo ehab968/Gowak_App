@@ -1,5 +1,7 @@
 package com.example.gowakapp.presentation.alert.ui.components
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -22,16 +24,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
+import com.example.gowakapp.core.utils.alertTimeFormat
 import java.util.Calendar
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimePickerBottomSheet(
     onDismiss: () -> Unit,
     onAddClick: (Long, Long) -> Unit
 ) {
+    val local = LocalConfiguration.current.locales[0]
 
     val sheetState = rememberModalBottomSheetState()
 
@@ -67,7 +74,8 @@ fun TimePickerBottomSheet(
 
             TimePickerButton(
                 iconId = R.drawable.ic_start_duration,
-                text = startTime?.let { formatTime(it) } ?: "Select Start Time"
+                text = startTime?.let { alertTimeFormat(it, local) }
+                    ?: stringResource(R.string.select_start_time)
             ) {
                 selectingStart = true
                 showTimePicker = true
@@ -77,7 +85,8 @@ fun TimePickerBottomSheet(
 
             TimePickerButton(
                 iconId = R.drawable.ic_end_duration2,
-                text = endTime?.let { formatTime(it) } ?: "Select End Time"
+                text = endTime?.let { alertTimeFormat(it, local) }
+                    ?: stringResource(R.string.select_end_time)
             ) {
                 selectingStart = false
                 showTimePicker = true
@@ -112,12 +121,12 @@ fun TimePickerBottomSheet(
                         showTimePicker = false
                     }
                 ) {
-                    Text("OK")
+                    Text(stringResource(R.string.ok))
                 }
             },
             dismissButton = {
                 Button(onClick = { showTimePicker = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             },
             text = {
@@ -125,17 +134,4 @@ fun TimePickerBottomSheet(
             }
         )
     }
-}
-
-
-private fun formatTime(timeInMillis: Long): String {
-    val calendar = Calendar.getInstance().apply {
-        this.timeInMillis = timeInMillis
-    }
-
-    val hour = calendar.get(Calendar.HOUR)
-    val minute = calendar.get(Calendar.MINUTE)
-    val amPm = if (calendar.get(Calendar.AM_PM) == Calendar.AM) "AM" else "PM"
-
-    return String.format("%02d:%02d %s", hour, minute, amPm)
 }

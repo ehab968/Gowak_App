@@ -54,4 +54,8 @@
     <string name="tap_stop_to_turn_it_off">Tap Stop to turn it off</string>
     <string name="alarm_ringing">⏰ Alarm Ringing</string>
     <string name="check_your_weather_please">Check Your weather Please 😊</string>
+    <string name="start_time_cannot_be_in_the_past">Start time cannot be in the past</string>
+    <string name="end_time_must_be_after_start_time">End time must be after start time</string>
+    <string name="select_start_time">Select Start Time</string>
+    <string name="select_end_time">Select End Time</string>
 </resources>

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -22,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
 import com.example.gowakapp.core.components.AppCustomBox
+import com.example.gowakapp.core.utils.AppConstants
 import com.example.gowakapp.core.utils.alertTimeFormat
 import com.example.gowakapp.data.model.WeatherAlertEntity
 import com.example.gowakapp.ui.theme.AppTextStyles
@@ -57,7 +59,9 @@ fun AlertItem(weatherAlertEntity: WeatherAlertEntity) {
             }
             Icon(
                 modifier = Modifier.size(30.dp),
-                imageVector = Icons.Default.KeyboardArrowRight,
+                imageVector = if (local.language == AppConstants.ENGLISH)
+                    Icons.Default.KeyboardArrowRight
+                else Icons.Default.KeyboardArrowLeft,
                 contentDescription = "",
                 tint = ColorManager.White,
             )
