@@ -9,8 +9,10 @@ import android.content.Intent
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.IBinder
+import android.widget.RemoteViews
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
+import com.example.gowakapp.MainActivity
 import com.example.gowakapp.R
 
 class AlarmService : Service() {
@@ -26,7 +28,12 @@ class AlarmService : Service() {
             stopAlarm()
             return START_NOT_STICKY
         }
-        startForegroundNotification()
+
+        val weatherDesc = intent?.getStringExtra("weather_desc") ?: ""
+        val temp = intent?.getStringExtra("temp") ?: ""
+        val city = intent?.getStringExtra("city") ?: ""
+
+        startForegroundNotification(weatherDesc, temp, city)
 
         mediaPlayer = MediaPlayer.create(this, R.raw.alarm)
         mediaPlayer?.isLooping = true
@@ -52,9 +59,9 @@ class AlarmService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
 
-    @SuppressLint("ForegroundServiceType")
+    @SuppressLint("ForegroundServiceType", "RemoteViewLayout")
     @RequiresApi(Build.VERSION_CODES.O)
-    private fun startForegroundNotification() {
+    private fun startForegroundNotification(weatherDesc: String, temp: String, city: String) {
 
         val channelId = "alarm_service_channel"
 
@@ -81,15 +88,34 @@ class AlarmService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("⏰ Alarm Ringing")
-            .setContentText("Tap Stop to turn it off")
+        val openAppIntent = Intent(this, MainActivity::class.java)
+        val openAppPendingIntent = PendingIntent.getActivity(
+            this,
+            1,
+            openAppIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val remoteViews = RemoteViews(packageName, R.layout.alarm_notification)
+
+        remoteViews.setOnClickPendingIntent(
+            R.id.btn_stop,
+            stopPendingIntent
+        )
+        remoteViews.setTextViewText(
+            R.id.weather_text,
+            "$weatherDesc • $temp°C"
+        )
+
+        val notification = NotificationCompat.Builder(applicationContext, channelId)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCustomContentView(remoteViews)
+            .setCustomBigContentView(remoteViews)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setFullScreenIntent(openAppPendingIntent, true)
             .setOngoing(true)
-            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-            .addAction(R.drawable.ic_stop, "Stop", stopPendingIntent)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setSilent(false)
             .build()
 
         startForeground(1, notification)

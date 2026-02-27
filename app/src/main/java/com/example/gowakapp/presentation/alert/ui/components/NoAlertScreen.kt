@@ -28,7 +28,7 @@ fun NoAlertScreen() {
     ) {
 
         Box(
-            modifier = Modifier.size(350.dp),
+            modifier = Modifier.size(200.dp),
         ) {
             Image(
                 modifier = Modifier.fillMaxSize(),
@@ -37,6 +37,7 @@ fun NoAlertScreen() {
             )
         }
 
+        Spacer(modifier = Modifier.height(32.dp))
         Text(
             text = stringResource(R.string.no_alerts_yet),
             style = AppTextStyles.font24WhiteSemiBold
@@ -46,6 +47,7 @@ fun NoAlertScreen() {
 
         Text(
             text = stringResource(R.string.you_haven_t_set_any_alerts_yet_tap_the_button_to_add_one),
+
             style = AppTextStyles.font14SemiWhiteSemiBold.copy(
                 fontWeight = FontWeight.Normal
             )

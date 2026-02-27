@@ -56,14 +56,17 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
         AppConstants.METER_SEC
     )
 
-    val isFavorite: StateFlow<Boolean> =
-        currentFavorite
-            .map { it != null }
-            .stateIn(
-                viewModelScope,
-                SharingStarted.WhileSubscribed(5000),
-                false
-            )
+    val isFavorite: StateFlow<Boolean> = currentFavorite
+        .map { it != null }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5000),
+            false
+        )
+
+    private val _currentWeatherState = MutableStateFlow(CurrentWeather())
+    val currentWeatherState: StateFlow<CurrentWeather> = _currentWeatherState
+
     private val _favoriteEvent = MutableSharedFlow<Int>()
     val favoriteEvent = _favoriteEvent
 
@@ -114,7 +117,11 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
                     description = hourlyData.forecastList.first().weather.first().description,
                     weatherIcon = hourlyData.forecastList.first().weather.first().icon,
                 )
-
+                _currentWeatherState.value = CurrentWeather(
+                    weatherDescription = hourlyData.forecastList.first().weather.first().description,
+                    cityName = dailyData.city.name,
+                    temperature = hourlyData.forecastList.first().main.temperature.toInt()
+                )
                 _hourlyState.value = HomeUiState.Success(hourlyData)
                 _dailyState.value = HomeUiState.Success(dailyData)
 

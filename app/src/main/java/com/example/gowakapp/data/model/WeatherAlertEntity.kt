@@ -9,6 +9,5 @@ data class WeatherAlertEntity(
     val id: Long = 0,
     val startTime: Long,
     val endTime: Long,
-    val message: String,
     val isEnabled: Boolean = true
 )

@@ -9,7 +9,7 @@ import com.example.gowakapp.data.datasource.local.WeatherAlertDao
 import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.data.model.WeatherAlertEntity
 
-@Database(entities = [FavoriteModel::class, WeatherAlertEntity::class], version = 8)
+@Database(entities = [FavoriteModel::class, WeatherAlertEntity::class], version = 9)
 abstract class FavoriteWeatherDataBase : RoomDatabase() {
     abstract fun favoriteDao(): FavoriteDao
 

@@ -31,12 +31,13 @@ import com.example.gowakapp.presentation.alert.ui.components.AlertScreenBody
 import com.example.gowakapp.presentation.alert.ui.components.NoAlertScreen
 import com.example.gowakapp.presentation.alert.ui.components.TimePickerBottomSheet
 import com.example.gowakapp.presentation.alert.ui.components.hasNotificationPermission
-import com.example.gowakapp.presentation.alert.viewmodel.AlarmViewModel
 import com.example.gowakapp.presentation.alert.viewmodel.AlertState
+import com.example.gowakapp.presentation.alert.viewmodel.AlertViewModel
+import com.example.gowakapp.presentation.home.view_model.HomeViewModel
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
-fun AlertScreen(viewModel: AlarmViewModel) {
+fun AlertScreen(alertViewModel: AlertViewModel, homeViewModel: HomeViewModel) {
     val context = LocalContext.current
     var showSheet by remember { mutableStateOf(false) }
     val notificationPermissionLauncher =
@@ -53,9 +54,9 @@ fun AlertScreen(viewModel: AlarmViewModel) {
             Toast.makeText(context, "Notification permission required", Toast.LENGTH_SHORT)
                 .show()
         }
-    val state = viewModel.alertState.collectAsState().value
-
-
+    val state = alertViewModel.alertState.collectAsState().value
+    val currentWeatherState = homeViewModel.currentWeatherState.collectAsState()
+    val currentWeather = currentWeatherState.value
 
     Column {
         AppTopBar(text = stringResource(R.string.alerts))
@@ -93,10 +94,12 @@ fun AlertScreen(viewModel: AlarmViewModel) {
                     onDismiss = { showSheet = false },
                     onAddClick = { startMillis, endMillis ->
                         showSheet = false
-                        viewModel.addAlarm(
+                        alertViewModel.addAlarm(
                             startTime = startMillis,
                             endTime = endMillis,
-                            message = "Alarm ⏰"
+                            weatherDesc = currentWeather.weatherDescription,
+                            temp = currentWeather.temperature.toString(),
+                            city = currentWeather.cityName
                         )
                     }
                 )

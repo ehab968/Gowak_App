@@ -11,7 +11,14 @@ class AlarmScheduler(private val context: Context) {
 
     private val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
-    fun schedule(alertId: Int, start: Long, end: Long, message: String) {
+    fun schedule(
+        alertId: Int,
+        start: Long,
+        end: Long,
+        weatherDesc: String,
+        temp: String,
+        city: String
+    ) {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
 
@@ -22,7 +29,11 @@ class AlarmScheduler(private val context: Context) {
             }
         }
 
-        val startIntent = Intent(context, StartAlarmReceiver::class.java)
+        val startIntent = Intent(context, StartAlarmReceiver::class.java).apply {
+            putExtra("weather_desc", weatherDesc)
+            putExtra("temp", temp)
+            putExtra("city", city)
+        }
         val stopIntent = Intent(context, AlarmService::class.java).apply {
             action = AlarmService.ACTION_STOP
         }

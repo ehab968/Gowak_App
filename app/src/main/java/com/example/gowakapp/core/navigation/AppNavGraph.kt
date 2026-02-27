@@ -16,7 +16,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.gowakapp.presentation.alert.ui.AlertScreen
-import com.example.gowakapp.presentation.alert.viewmodel.AlarmViewModel
+import com.example.gowakapp.presentation.alert.viewmodel.AlertViewModel
 import com.example.gowakapp.presentation.alert.viewmodel.AlertViewModelFactory
 import com.example.gowakapp.presentation.favorite.ui.FavoriteScreen
 import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModel
@@ -43,7 +43,7 @@ fun AppNavGraph(
 
     NavHost(
         navController = navController,
-        startDestination = AppScreens.Alerts,
+        startDestination = AppScreens.Home,
         modifier = modifier
     ) {
 
@@ -136,8 +136,15 @@ fun AppNavGraph(
         composable<AppScreens.Alerts> {
             val context = LocalContext.current
             val factory = AlertViewModelFactory(context)
-            val viewModel = viewModel<AlarmViewModel>(factory = factory)
-            AlertScreen(viewModel)
+            val alertViewModel = viewModel<AlertViewModel>(factory = factory)
+
+            val navBackStackEntry by navController.currentBackStackEntryAsState()
+            val parentEntry = remember(navBackStackEntry) {
+                navController.getBackStackEntry(AppScreens.Home)
+            }
+            val homeViewModel = viewModel<HomeViewModel>(parentEntry)
+
+            AlertScreen(alertViewModel, homeViewModel)
         }
     }
 }

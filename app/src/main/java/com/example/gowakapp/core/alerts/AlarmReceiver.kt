@@ -10,7 +10,16 @@ class StartAlarmReceiver : BroadcastReceiver() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onReceive(context: Context, intent: Intent?) {
 
-        val serviceIntent = Intent(context, AlarmService::class.java)
+        val weatherDesc = intent?.getStringExtra("weather_desc")
+        val temp = intent?.getStringExtra("temp")
+        val city = intent?.getStringExtra("city")
+
+
+        val serviceIntent = Intent(context, AlarmService::class.java).apply {
+            putExtra("weather_desc", weatherDesc)
+            putExtra("temp", temp)
+            putExtra("city", city)
+        }
         context.startForegroundService(serviceIntent)
     }
 }

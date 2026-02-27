@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class AlarmViewModel(val repository: WeatherRepo, val scheduler: AlarmScheduler) : ViewModel() {
+class AlertViewModel(val repository: WeatherRepo, val scheduler: AlarmScheduler) : ViewModel() {
 
     private val _alertState = MutableStateFlow<AlertState>(AlertState.Loading)
     val alertState: StateFlow<AlertState> = _alertState
@@ -34,14 +34,13 @@ class AlarmViewModel(val repository: WeatherRepo, val scheduler: AlarmScheduler)
     }
 
 
-    fun addAlarm(startTime: Long, endTime: Long, message: String) {
+    fun addAlarm(startTime: Long, endTime: Long, weatherDesc: String, temp: String, city: String) {
 
         viewModelScope.launch {
             val id = repository.insertAlert(
                 WeatherAlertEntity(
                     startTime = startTime,
                     endTime = endTime,
-                    message = message
                 )
             )
 
@@ -49,7 +48,9 @@ class AlarmViewModel(val repository: WeatherRepo, val scheduler: AlarmScheduler)
                 alertId = id.toInt(),
                 start = startTime,
                 end = endTime,
-                message = message
+                weatherDesc = weatherDesc,
+                temp = temp,
+                city = city
             )
         }
     }
@@ -61,7 +62,7 @@ class AlertViewModelFactory(val context: Context) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         val repository = WeatherRepo(context)
         val scheduler = AlarmScheduler(context)
-        return AlarmViewModel(repository, scheduler) as T
+        return AlertViewModel(repository, scheduler) as T
 
     }
 }
