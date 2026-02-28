@@ -11,8 +11,8 @@ interface ApiService {
         @Query("lat") latitude: Double,
         @Query("lon") longitude: Double,
         @Query("appid") apiKey: String = ApiConstants.API_KEY,
-        @Query("units") units: String = "metric",
-        @Query("lang") language: String = "en",
+        @Query("units") units: String,
+        @Query("lang") language: String,
         @Query("cnt") count: Int = 24
     ): HourlyForecastResponse
 
@@ -21,7 +21,8 @@ interface ApiService {
         @Query("lat") lat: Double,
         @Query("lon") lon: Double,
         @Query("appid") apiKey: String = ApiConstants.API_KEY,
-        @Query("units") units: String = "metric",
+        @Query("units") units: String,
+        @Query("lang") language: String,
         @Query("cnt") count: Int = 7
     ): DailyForecastResponse
 }

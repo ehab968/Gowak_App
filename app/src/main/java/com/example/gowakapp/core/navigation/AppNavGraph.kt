@@ -22,6 +22,9 @@ import com.example.gowakapp.presentation.home.ui.HomeScreen
 import com.example.gowakapp.presentation.home.view_model.HomeViewModel
 import com.example.gowakapp.presentation.home.view_model.HomeViewModelFactory
 import com.example.gowakapp.presentation.map.MapScreen
+import com.example.gowakapp.presentation.setting.ui.SettingsScreen
+import com.example.gowakapp.presentation.setting.viewmodel.SettingsViewModel
+import com.example.gowakapp.presentation.setting.viewmodel.SettingsViewModelFactory
 import com.example.gowakapp.presentation.splash.ui.SplashScreen
 
 
@@ -46,12 +49,13 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Home> {
-            val context = LocalContext.current.applicationContext
+            val context = LocalContext.current
             val factory = HomeViewModelFactory(context)
             val viewModel = viewModel<HomeViewModel>(factory = factory)
             val hourlyState = viewModel.hourlyState.collectAsStateWithLifecycle()
             val dailyState = viewModel.dailyState.collectAsStateWithLifecycle()
-            val isFavorite = viewModel.isFavorite.collectAsState().value
+            val isFavorite = viewModel.isFavorite.collectAsStateWithLifecycle()
+            val windUnit = viewModel.windUnitState.collectAsStateWithLifecycle()
             HomeScreen(
                 navController = navController,
                 snackBarHostState = snackBarHostState,
@@ -59,8 +63,9 @@ fun AppNavGraph(
                 hourlyState = hourlyState.value,
                 dailyState = dailyState.value,
                 onReloadClick = { viewModel.reloadWeather() },
-                isFav = isFavorite,
-                onFavoriteClick = { viewModel.toggleFavorite() }
+                isFav = isFavorite.value,
+                onFavoriteClick = { viewModel.toggleFavorite() },
+                windUnit = windUnit.value
             )
         }
 
@@ -85,7 +90,7 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Favorites> {
-            val context = LocalContext.current.applicationContext
+            val context = LocalContext.current
             val factory = FavoriteViewModelFactory(context)
             val viewModel = viewModel<FavoriteViewModel>(factory = factory)
             val state = viewModel.favoriteState.collectAsStateWithLifecycle()
@@ -111,7 +116,18 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Settings> {
-//            SettingsScreen()
+            val context = LocalContext.current
+            val factory = SettingsViewModelFactory(context)
+            val viewModel = viewModel<SettingsViewModel>(factory = factory)
+            val tempUnits by viewModel.tempUnitsState.collectAsState()
+            val language by viewModel.languageState.collectAsState()
+            val windUnit by viewModel.windState.collectAsState()
+            SettingsScreen(
+                viewModel = viewModel,
+                tempUnits = tempUnits,
+                language = language,
+                windUnit = windUnit
+            )
         }
 
         composable<AppScreens.Alerts> {

@@ -1,4 +1,4 @@
-package com.example.gowakapp.presentation.favorite.ui.components
+package com.example.gowakapp.core.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -10,9 +10,9 @@ import androidx.compose.ui.unit.dp
 import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
-fun FavoriteTopBar() {
+fun AppTopBar(text: String) {
     Text(
-        text = "Favorites",
+        text = text,
         style = AppTextStyles.font28WhiteSemiBold,
         modifier = Modifier
             .fillMaxWidth()

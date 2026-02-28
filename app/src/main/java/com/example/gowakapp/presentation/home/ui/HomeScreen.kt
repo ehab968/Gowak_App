@@ -12,7 +12,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
+import com.example.gowakapp.R
 import com.example.gowakapp.core.components.ErrorDialog
 import com.example.gowakapp.core.components.LoadingState
 import com.example.gowakapp.core.components.NoInternetScreen
@@ -39,7 +41,8 @@ fun HomeScreen(
     isFav: Boolean,
     onReloadClick: () -> Unit,
     onFavoriteClick: () -> Unit,
-    snackBarHostState: SnackbarHostState
+    snackBarHostState: SnackbarHostState,
+    windUnit: String
 
 ) {
     val context = LocalContext.current
@@ -62,6 +65,7 @@ fun HomeScreen(
                 onFavoriteClick = onFavoriteClick,
                 onMapClick = { navController.navigate(AppScreens.Map) },
                 isFav = isFav,
+                windUnit = windUnit
             )
         }
 
@@ -70,8 +74,8 @@ fun HomeScreen(
             ErrorDialog(
                 message = hourlyState.message,
                 onRetry = { viewModel.reloadWeather() },
-                confirmButtonText = "Retry",
-                dismissButtonText = "cancel",
+                confirmButtonText = stringResource(R.string.retry),
+                dismissButtonText = stringResource(R.string.cancel),
             )
         }
 
@@ -79,8 +83,8 @@ fun HomeScreen(
             ErrorDialog(
                 message = dailyState.message,
                 onRetry = { viewModel.reloadWeather() },
-                confirmButtonText = "Retry",
-                dismissButtonText = "cancel",
+                confirmButtonText = stringResource(R.string.retry),
+                dismissButtonText = stringResource(R.string.cancel),
             )
         }
 
@@ -88,10 +92,10 @@ fun HomeScreen(
     }
 
     LaunchedEffect(viewModel.favoriteEvent) {
-        viewModel.favoriteEvent.collect { message ->
+        viewModel.favoriteEvent.collect { messageRes ->
             snackBarHostState.showSnackbar(
-                message = message,
-                actionLabel = "Ok",
+                message = context.resources.getString(messageRes),
+                actionLabel = context.resources.getString(R.string.ok),
                 duration = SnackbarDuration.Short
             )
         }
@@ -111,7 +115,10 @@ private fun LaunchedEffectAction(
             permissionState.launchPermissionRequest()
         } else {
             if (!locationHelper.isGpsEnabled(context)) {
-                Toast.makeText(context, "Please enable GPS", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.please_enable_gps), Toast.LENGTH_SHORT
+                ).show()
                 val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
                 context.startActivity(intent)
             } else {

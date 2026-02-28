@@ -13,13 +13,18 @@ class WeatherRepo(context: Context) {
     private val localDataSource = WeatherLocalDataSource(context)
 
     // remote data source functions
-    suspend fun getHourlyForecast(lat: Double, lon: Double): HourlyForecastResponse {
-        return weatherRemoteDataSource.getHourlyForecast(lat, lon)
+    suspend fun getHourlyForecast(
+        lat: Double, lon: Double, units: String, language: String
+    ): HourlyForecastResponse {
+        return weatherRemoteDataSource.getHourlyForecast(lat, lon, units, language)
     }
 
-    suspend fun getDailyForecast(lat: Double, lon: Double): DailyForecastResponse {
-        return weatherRemoteDataSource.getDailyForecast(lat, lon)
+    suspend fun getDailyForecast(
+        lat: Double, lon: Double, units: String, language: String
+    ): DailyForecastResponse {
+        return weatherRemoteDataSource.getDailyForecast(lat, lon, units, language)
     }
+
 
     // local data source functions
     suspend fun addFavorite(favoriteModel: FavoriteModel) =

@@ -97,4 +97,9 @@ dependencies {
     implementation("androidx.room:room-ktx:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
 
+    // datastore preferences
+    implementation("androidx.datastore:datastore-preferences:1.0.0")
+
+    implementation("androidx.appcompat:appcompat:1.6.1")
+
 }
