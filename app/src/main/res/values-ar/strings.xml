@@ -59,4 +59,8 @@
     <string name="end_time_must_be_after_start_time">يجب أن يكون وقت الانتهاء بعد وقت البدء</string>
     <string name="select_start_time">اختر وقت البدء</string>
     <string name="select_end_time">اختر وقت الانتهاء</string>
+    <string name="alert_deleted_successfully">تم حذف التنبيه بنجاح</string>
+    <string name="failed_to_delete_alert">فشل حذف التنبيه</string>
+    <string name="alert_added_successfully">تمت إضافة التنبيه بنجاح</string>
+    <string name="failed_to_add_alert">فشل إضافة التنبيه</string>
 </resources>
