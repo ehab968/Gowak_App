@@ -4,47 +4,28 @@ import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.data.model.WeatherAlertEntity
 import kotlinx.coroutines.flow.Flow
 
-class WeatherLocalDataSource(
-    private val favoriteDao: FavoriteDao,
-    private val alertDao: WeatherAlertDao
-) {
+
+interface WeatherLocalDataSource {
 
     // favorite functions
-    suspend fun insertFavorite(favoriteModel: FavoriteModel) {
-        favoriteDao.insertFavorite(favoriteModel)
-    }
 
-    suspend fun deleteFavorite(id: Int) {
-        favoriteDao.deleteFavorite(id)
-    }
+    suspend fun insertFavorite(favoriteModel: FavoriteModel)
 
-    fun getAllFavorites(): Flow<List<FavoriteModel>> {
-        return favoriteDao.getAllFavorites()
-    }
+    suspend fun deleteFavorite(id: Int)
 
-    fun getFavoriteById(id: Int): Flow<FavoriteModel> {
-        return favoriteDao.getFavoriteById(id)
-    }
+    fun getAllFavorites(): Flow<List<FavoriteModel>>
 
-    fun isFavorite(lat: Double, lon: Double): Flow<Boolean> {
-        return favoriteDao.isFavorite(lat, lon)
-    }
+    fun getFavoriteById(id: Int): Flow<FavoriteModel>
+
+    fun isFavorite(lat: Double, lon: Double): Flow<Boolean>
+
 
     // alert functions
 
-    suspend fun insertAlert(alert: WeatherAlertEntity): Long {
-        return alertDao.insertAlert(alert)
-    }
+    suspend fun insertAlert(alert: WeatherAlertEntity): Long
 
-    suspend fun getAlertById(id: Long): WeatherAlertEntity? {
-        return alertDao.getAlertById(id)
-    }
+    suspend fun getAlertById(id: Long): WeatherAlertEntity?
 
-    suspend fun deleteAlertById(id: Long) {
-        alertDao.deleteAlertById(id)
-    }
-
-    fun getAllAlerts(): Flow<List<WeatherAlertEntity>> {
-        return alertDao.getAllAlerts()
-    }
+    suspend fun deleteAlertById(id: Long)
+    fun getAllAlerts(): Flow<List<WeatherAlertEntity>>
 }

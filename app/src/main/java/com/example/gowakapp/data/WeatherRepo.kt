@@ -9,7 +9,7 @@ import com.example.gowakapp.data.model.WeatherAlertEntity
 import kotlinx.coroutines.flow.Flow
 
 class WeatherRepo(
-    private val weatherRemoteDataSource: WeatherRemoteDataSource,
+    private val remoteDataSource: WeatherRemoteDataSource,
     private val localDataSource: WeatherLocalDataSource
 ) {
 
@@ -17,13 +17,13 @@ class WeatherRepo(
     suspend fun getHourlyForecast(
         lat: Double, lon: Double, units: String, language: String
     ): HourlyForecastResponse {
-        return weatherRemoteDataSource.getHourlyForecast(lat, lon, units, language)
+        return remoteDataSource.getHourlyForecast(lat, lon, units, language)
     }
 
     suspend fun getDailyForecast(
         lat: Double, lon: Double, units: String, language: String
     ): DailyForecastResponse {
-        return weatherRemoteDataSource.getDailyForecast(lat, lon, units, language)
+        return remoteDataSource.getDailyForecast(lat, lon, units, language)
     }
 
 

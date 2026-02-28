@@ -10,7 +10,9 @@ import com.example.gowakapp.data.WeatherRepo
 import com.example.gowakapp.data.datasource.local.FavoriteDao
 import com.example.gowakapp.data.datasource.local.WeatherAlertDao
 import com.example.gowakapp.data.datasource.local.WeatherLocalDataSource
+import com.example.gowakapp.data.datasource.local.WeatherLocalDataSourceImp
 import com.example.gowakapp.data.datasource.remote.WeatherRemoteDataSource
+import com.example.gowakapp.data.datasource.remote.WeatherRemoteDataSourceImp
 import com.example.gowakapp.data.datastore.SettingsDataStore
 import com.example.gowakapp.presentation.alert.viewmodel.AlertViewModel
 import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModel
@@ -43,8 +45,8 @@ val appModule = module {
     single<WeatherAlertDao> { get<AppDataBase>().weatherAlertDao() }
 
     // DataSources
-    single<WeatherLocalDataSource> { WeatherLocalDataSource(get(), get()) }
-    single<WeatherRemoteDataSource> { WeatherRemoteDataSource(get()) }
+    single<WeatherLocalDataSource> { WeatherLocalDataSourceImp(get(), get()) }
+    single<WeatherRemoteDataSource> { WeatherRemoteDataSourceImp(get()) }
 
     // Repo
     single<WeatherRepo> { WeatherRepo(get(), get()) }
