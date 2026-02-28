@@ -100,6 +100,10 @@ dependencies {
     // datastore preferences
     implementation("androidx.datastore:datastore-preferences:1.0.0")
 
+    // appcompat
     implementation("androidx.appcompat:appcompat:1.6.1")
+
+    // work manager
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
 
 }

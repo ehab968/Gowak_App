@@ -22,7 +22,7 @@
     <string name="no_favorites_yet">No Favorites Yet</string>
     <string name="start_adding_your_favorite_items_to_see_them_here">Start adding your favorite items to see them here.</string>
     <string name="retry">Retry</string>
-    <string name="cancel">cancel</string>
+    <string name="cancel">Cancel</string>
     <string name="please_enable_gps">Please enable GPS</string>
     <string name="gowak">Gowak</string>
     <string name="temp_format">" %1$s°"</string>
@@ -41,4 +41,25 @@
     <string name="feels_like">"Feels like: "</string>
     <string name="home">Home</string>
     <string name="alerts">Alerts</string>
+    <string name="start_duration">Start duration</string>
+    <string name="end_duration">End duration</string>
+    <string name="add">Add</string>
+    <string name="start_from">Start From</string>
+    <string name="to">To</string>
+    <string name="no_alerts_yet">No Alerts Yet</string>
+    <string name="you_haven_t_set_any_alerts_yet_tap_the_button_to_add_one">You haven\'t set any alerts yet</string>
+    <string name="no_internet_connection">No Internet Connection</string>
+    <string name="please_check_your_connection_and_try_again">Please check your connection and try again</string>
+    <string name="stop">STOP</string>
+    <string name="tap_stop_to_turn_it_off">Tap Stop to turn it off</string>
+    <string name="alarm_ringing">⏰ Alarm Ringing</string>
+    <string name="check_your_weather_please">Check Your weather Please 😊</string>
+    <string name="start_time_cannot_be_in_the_past">Start time cannot be in the past</string>
+    <string name="end_time_must_be_after_start_time">End time must be after start time</string>
+    <string name="select_start_time">Select Start Time</string>
+    <string name="select_end_time">Select End Time</string>
+    <string name="alert_deleted_successfully">"Alert deleted "</string>
+    <string name="failed_to_delete_alert">Failed to delete alert</string>
+    <string name="alert_added_successfully">Alert Added</string>
+    <string name="failed_to_add_alert">Failed to add alert</string>
 </resources>

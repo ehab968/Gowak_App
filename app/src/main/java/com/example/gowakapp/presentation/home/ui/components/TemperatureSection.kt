@@ -1,7 +1,6 @@
 package com.example.gowakapp.presentation.home.ui.components
 
 import android.os.Build
-import android.text.BidiFormatter
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,7 +14,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gowakapp.R
-import com.example.gowakapp.core.utils.AppConstants
 import com.example.gowakapp.core.utils.formatNumber
 import com.example.gowakapp.core.utils.formatTemperature
 import com.example.gowakapp.core.utils.formatTime
@@ -45,8 +43,7 @@ public fun TemperatureSection(hourlyItem: ForecastItem, dailyItem: DailyItem, ci
     )
     Text(
         text = stringResource(R.string.h) + formatTemperature(maxTemp) + "  " +
-                stringResource(R.string.l) + if (LocalConfiguration.current.locales[0].language == AppConstants.ARABIC) BidiFormatter.getInstance()
-            .unicodeWrap("°$minTemp") else formatTemperature(minTemp),
+                stringResource(R.string.l) + formatTemperature(minTemp),
         style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp),
     )
     Spacer(modifier = Modifier.height(4.dp))
