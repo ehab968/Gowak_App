@@ -1,9 +1,7 @@
 package com.example.gowakapp.presentation.home.view_model
 
-import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.gowakapp.R
 import com.example.gowakapp.core.utils.AppConstants
@@ -169,13 +167,5 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
                 _favoriteEvent.emit(R.string.failed_to_remove_favorite)
             }
         }
-    }
-}
-
-class HomeViewModelFactory(val context: Context) : ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        val weatherRepo = WeatherRepo(context)
-        val dataStore = SettingsDataStore(context)
-        return HomeViewModel(weatherRepo, dataStore) as T
     }
 }

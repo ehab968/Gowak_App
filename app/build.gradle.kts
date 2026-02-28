@@ -106,4 +106,10 @@ dependencies {
     // work manager
     implementation("androidx.work:work-runtime-ktx:2.9.0")
 
+    // koin DI
+    implementation("io.insert-koin:koin-android:4.1.1")
+    implementation("io.insert-koin:koin-androidx-compose:4.1.1")
+    implementation("io.insert-koin:koin-androidx-compose-navigation:4.1.1")
+    implementation("io.insert-koin:koin-androidx-workmanager:4.1.1")
+
 }

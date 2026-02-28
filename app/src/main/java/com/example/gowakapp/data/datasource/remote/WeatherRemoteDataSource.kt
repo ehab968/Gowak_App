@@ -1,12 +1,11 @@
 package com.example.gowakapp.data.datasource.remote
 
-import com.example.gowakapp.core.network.RetrofitFactory
+import com.example.gowakapp.core.network.ApiService
 import com.example.gowakapp.data.model.DailyForecastResponse
 import com.example.gowakapp.data.model.HourlyForecastResponse
 
-class WeatherRemoteDataSource {
+class WeatherRemoteDataSource(private val apiService: ApiService) {
 
-    private val apiService = RetrofitFactory.apiService
 
     suspend fun getHourlyForecast(
         lat: Double,

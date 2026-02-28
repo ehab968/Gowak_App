@@ -1,18 +1,13 @@
 package com.example.gowakapp.data.datasource.local
 
-import android.content.Context
-import com.example.gowakapp.core.database.AppDataBase
 import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.data.model.WeatherAlertEntity
 import kotlinx.coroutines.flow.Flow
 
-class WeatherLocalDataSource(context: Context) {
-
-    private val favoriteDao: FavoriteDao =
-        AppDataBase.getInstance(context).favoriteDao()
-
-    private val alertDao: WeatherAlertDao =
-        AppDataBase.getInstance(context).weatherAlertDao()
+class WeatherLocalDataSource(
+    private val favoriteDao: FavoriteDao,
+    private val alertDao: WeatherAlertDao
+) {
 
     // favorite functions
     suspend fun insertFavorite(favoriteModel: FavoriteModel) {

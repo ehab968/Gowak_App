@@ -18,19 +18,17 @@ import com.example.gowakapp.data.WeatherRepo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 
 class AlarmService : Service() {
-    private lateinit var repository: WeatherRepo
+    private val repository: WeatherRepo by inject()
+
     private var alertId: Int? = -1
 
     companion object {
         const val ACTION_STOP = "ACTION_STOP_ALARM"
     }
 
-    override fun onCreate() {
-        super.onCreate()
-        repository = WeatherRepo(applicationContext)
-    }
 
     private var mediaPlayer: MediaPlayer? = null
 
