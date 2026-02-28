@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
+import com.example.gowakapp.core.alerts.AlertType
 import com.example.gowakapp.ui.theme.ColorManager
 
 
@@ -19,7 +20,8 @@ import com.example.gowakapp.ui.theme.ColorManager
 fun AddCancelSection(
     startTime: Long?,
     endTime: Long?,
-    onAddClick: (Long, Long) -> Unit,
+    alertType: AlertType,
+    onAddClick: (Long, Long, AlertType) -> Unit,
     onDismiss: () -> Unit
 ) {
     val isValid = isRangeValid(startTime, endTime)
@@ -30,7 +32,7 @@ fun AddCancelSection(
         AddCancelButton(
             onClick = {
                 if (isValid) {
-                    onAddClick(startTime!!, endTime!!)
+                    onAddClick(startTime!!, endTime!!, alertType)
                 }
             },
             enabled = isValid,

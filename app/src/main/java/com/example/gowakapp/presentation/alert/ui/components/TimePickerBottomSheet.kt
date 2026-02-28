@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
+import com.example.gowakapp.core.alerts.AlertType
 import com.example.gowakapp.core.utils.alertTimeFormat
 import java.util.Calendar
 
@@ -36,7 +37,7 @@ import java.util.Calendar
 @Composable
 fun TimePickerBottomSheet(
     onDismiss: () -> Unit,
-    onAddClick: (Long, Long) -> Unit
+    onAddClick: (Long, Long, AlertType) -> Unit
 ) {
     val local = LocalConfiguration.current.locales[0]
 
@@ -48,9 +49,9 @@ fun TimePickerBottomSheet(
     var showTimePicker by remember { mutableStateOf(false) }
     var selectingStart by remember { mutableStateOf(true) }
 
-    val timePickerState = rememberTimePickerState(
-        is24Hour = false
-    )
+    val timePickerState = rememberTimePickerState(is24Hour = false)
+
+    var alertType by remember { mutableStateOf(AlertType.ALARM) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -94,7 +95,14 @@ fun TimePickerBottomSheet(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            AddCancelSection(startTime, endTime, onAddClick, onDismiss)
+            AlertTypeSection(
+                selectedType = alertType,
+                onTypeSelected = { alertType = it }
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            AddCancelSection(startTime, endTime, alertType, onAddClick, onDismiss)
         }
     }
 

@@ -13,7 +13,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +40,11 @@ import com.example.gowakapp.presentation.home.view_model.HomeViewModel
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
-fun AlertScreen(alertViewModel: AlertViewModel, homeViewModel: HomeViewModel) {
+fun AlertScreen(
+    alertViewModel: AlertViewModel,
+    homeViewModel: HomeViewModel,
+    snackBarHostState: SnackbarHostState
+) {
     val context = LocalContext.current
     var showSheet by remember { mutableStateOf(false) }
     val notificationPermissionLauncher =
@@ -54,7 +61,7 @@ fun AlertScreen(alertViewModel: AlertViewModel, homeViewModel: HomeViewModel) {
             Toast.makeText(context, "Notification permission required", Toast.LENGTH_SHORT)
                 .show()
         }
-    val state = alertViewModel.alertState.collectAsState().value
+    val state = alertViewModel.alertUiState.collectAsState().value
     val currentWeatherState = homeViewModel.currentWeatherState.collectAsState()
     val currentWeather = currentWeatherState.value
 
@@ -71,7 +78,11 @@ fun AlertScreen(alertViewModel: AlertViewModel, homeViewModel: HomeViewModel) {
                     if (state.data.isEmpty()) {
                         NoAlertScreen()
                     } else {
-                        AlertScreenBody(state)
+                        AlertScreenBody(
+                            state.data,
+                            onDeleteClick = { alertId ->
+                                alertViewModel.deleteAlert(alertId)
+                            })
                     }
                 }
 
@@ -92,18 +103,30 @@ fun AlertScreen(alertViewModel: AlertViewModel, homeViewModel: HomeViewModel) {
             if (showSheet) {
                 TimePickerBottomSheet(
                     onDismiss = { showSheet = false },
-                    onAddClick = { startMillis, endMillis ->
+                    onAddClick = { startMillis, endMillis, alertType ->
                         showSheet = false
                         alertViewModel.addAlarm(
                             startTime = startMillis,
                             endTime = endMillis,
                             weatherDesc = currentWeather.weatherDescription,
                             temp = currentWeather.temperature.toString(),
-                            city = currentWeather.cityName
+                            city = currentWeather.cityName,
+                            alertType = alertType
                         )
                     }
                 )
             }
+        }
+    }
+
+
+    LaunchedEffect(alertViewModel.alertEvent) {
+        alertViewModel.alertEvent.collect { messageId ->
+            snackBarHostState.showSnackbar(
+                message = context.resources.getString(messageId),
+                duration = SnackbarDuration.Short,
+                actionLabel = context.resources.getString(R.string.dismiss)
+            )
         }
     }
 }

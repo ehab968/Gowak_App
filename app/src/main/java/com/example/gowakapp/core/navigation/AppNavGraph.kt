@@ -144,7 +144,7 @@ fun AppNavGraph(
             }
             val homeViewModel = viewModel<HomeViewModel>(parentEntry)
 
-            AlertScreen(alertViewModel, homeViewModel)
+            AlertScreen(alertViewModel, homeViewModel, snackBarHostState)
         }
     }
 }

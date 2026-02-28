@@ -66,4 +66,19 @@ class AlarmScheduler(private val context: Context) {
             stopPending
         )
     }
+
+
+    fun cancel(alertId: Int) {
+
+        val startIntent = Intent(context, StartAlarmReceiver::class.java)
+
+        val startPending = PendingIntent.getBroadcast(
+            context,
+            alertId,
+            startIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        alarmManager.cancel(startPending)
+    }
 }

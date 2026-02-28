@@ -13,7 +13,7 @@ class WeatherRepo(context: Context) {
     private val weatherRemoteDataSource = WeatherRemoteDataSource()
     private val localDataSource = WeatherLocalDataSource(context)
 
-    // remote data source functions
+    // -------------- remote data source functions ----------------
     suspend fun getHourlyForecast(
         lat: Double, lon: Double, units: String, language: String
     ): HourlyForecastResponse {
@@ -27,7 +27,10 @@ class WeatherRepo(context: Context) {
     }
 
 
-    // fav data source functions
+    // ------------ Local data source functions ----------------
+
+
+    // fav functions
     suspend fun addFavorite(favoriteModel: FavoriteModel) =
         localDataSource.insertFavorite(favoriteModel)
 
@@ -45,13 +48,9 @@ class WeatherRepo(context: Context) {
     }
 
 
-    // alert data source functions
+    // alert functions
     suspend fun insertAlert(alert: WeatherAlertEntity): Long {
         return localDataSource.insertAlert(alert)
-    }
-
-    suspend fun deleteAlert(alert: WeatherAlertEntity) {
-        localDataSource.deleteAlert(alert)
     }
 
     suspend fun deleteAlertById(id: Long) {
@@ -60,6 +59,10 @@ class WeatherRepo(context: Context) {
 
     fun getAllAlerts(): Flow<List<WeatherAlertEntity>> {
         return localDataSource.getAllAlerts()
+    }
+
+    suspend fun getAlertById(id: Long): WeatherAlertEntity? {
+        return localDataSource.getAlertById(id)
     }
 
 }

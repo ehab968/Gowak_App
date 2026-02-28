@@ -1,7 +1,7 @@
 package com.example.gowakapp.data.datasource.local
 
 import android.content.Context
-import com.example.gowakapp.core.database.FavoriteWeatherDataBase
+import com.example.gowakapp.core.database.AppDataBase
 import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.data.model.WeatherAlertEntity
 import kotlinx.coroutines.flow.Flow
@@ -9,10 +9,10 @@ import kotlinx.coroutines.flow.Flow
 class WeatherLocalDataSource(context: Context) {
 
     private val favoriteDao: FavoriteDao =
-        FavoriteWeatherDataBase.getInstance(context).favoriteDao()
+        AppDataBase.getInstance(context).favoriteDao()
 
     private val alertDao: WeatherAlertDao =
-        FavoriteWeatherDataBase.getInstance(context).weatherAlertDao()
+        AppDataBase.getInstance(context).weatherAlertDao()
 
     // favorite functions
     suspend fun insertFavorite(favoriteModel: FavoriteModel) {
@@ -41,8 +41,8 @@ class WeatherLocalDataSource(context: Context) {
         return alertDao.insertAlert(alert)
     }
 
-    suspend fun deleteAlert(alert: WeatherAlertEntity) {
-        alertDao.deleteAlert(alert)
+    suspend fun getAlertById(id: Long): WeatherAlertEntity? {
+        return alertDao.getAlertById(id)
     }
 
     suspend fun deleteAlertById(id: Long) {
