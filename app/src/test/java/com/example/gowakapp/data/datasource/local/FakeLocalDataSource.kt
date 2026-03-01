@@ -21,7 +21,12 @@ class FakeLocalDataSource : WeatherLocalDataSource {
     }
 
     override fun getFavoriteById(id: Int): Flow<FavoriteModel> {
-        TODO("Not yet implemented")
+        val favorite = favorites.find { it.id == id }
+        return if (favorite != null) {
+            flowOf(favorite)
+        } else {
+            flowOf()
+        }
     }
 
     override fun isFavorite(

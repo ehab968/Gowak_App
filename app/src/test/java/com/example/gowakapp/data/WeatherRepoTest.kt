@@ -62,4 +62,24 @@ class WeatherRepoTest {
 
         assertTrue(result.isEmpty())
     }
+
+    @Test
+    fun getFavorite_givenFavoriteExists_whenGetById_thenReturnFavorite() = runTest {
+
+        // given a favorite exists in the repo
+        val favorite = FavoriteModel(
+            1, "Cairo", 31.0, 31.0,
+            25.0, 30.0, 20.0, "sunny", "01d"
+        )
+        repo.addFavorite(favorite)
+
+        // when getting the favorite by id
+        val result = repo.getFavoriteById(1).first()
+
+        // then the correct favorite is returned
+        assertEquals(favorite.id, result.id)
+        assertEquals(favorite.name, result.name)
+    }
+
+
 }
