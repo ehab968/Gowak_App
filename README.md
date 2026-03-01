@@ -1,4 +1,4 @@
-# 🌤 Gowak Android Application
+# 🌤 Gowak – Weather Forecast Android Application
 
 ## 📌 Overview
 Gowak is an Android mobile application that provides real-time weather information based on the user’s current location or a selected location on the map.
