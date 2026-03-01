@@ -1,10 +1,8 @@
 package com.example.gowakapp.presentation.setting.viewmodel
 
-import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.gowakapp.core.utils.AppConstants
 import com.example.gowakapp.data.datastore.SettingsDataStore
@@ -54,14 +52,4 @@ class SettingsViewModel(private val settingsDataStore: SettingsDataStore) : View
         }
     }
 
-}
-
-class SettingsViewModelFactory(
-    private val context: Context
-) : ViewModelProvider.Factory {
-
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        val dataStore = SettingsDataStore(context)
-        return SettingsViewModel(dataStore) as T
-    }
 }

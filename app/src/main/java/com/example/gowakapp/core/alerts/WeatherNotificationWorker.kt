@@ -12,12 +12,11 @@ import com.example.gowakapp.data.WeatherRepo
 
 class WeatherNotificationWorker(
     context: Context,
-    params: WorkerParameters
+    params: WorkerParameters,
+    val repo: WeatherRepo
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        val repo = WeatherRepo(applicationContext)
-
         val desc = inputData.getString("DESC") ?: ""
         val temp = inputData.getString("TEMP") ?: ""
         val city = inputData.getString("CITY") ?: ""

@@ -53,13 +53,13 @@ fun AlertScreen(
             if (isGranted) {
                 showSheet = true
             } else {
+                Toast.makeText(context, "Notification permission required", Toast.LENGTH_SHORT)
+                    .show()
                 val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
                     putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
                 }
                 context.startActivity(intent)
             }
-            Toast.makeText(context, "Notification permission required", Toast.LENGTH_SHORT)
-                .show()
         }
     val state = alertViewModel.alertUiState.collectAsState().value
     val currentWeatherState = homeViewModel.currentWeatherState.collectAsState()

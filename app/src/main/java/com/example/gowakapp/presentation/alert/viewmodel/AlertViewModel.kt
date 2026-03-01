@@ -1,8 +1,6 @@
 package com.example.gowakapp.presentation.alert.viewmodel
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.gowakapp.R
 import com.example.gowakapp.core.alerts.AlarmScheduler
@@ -117,17 +115,5 @@ class AlertViewModel(
             }
 
         }
-    }
-}
-
-class AlertViewModelFactory(val context: Context) : ViewModelProvider.Factory {
-    @Suppress("UNCHECKED_CAST")
-
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        val repository = WeatherRepo(context)
-        val alarmScheduler = AlarmScheduler(context)
-        val notificationScheduler = NotificationScheduler(context)
-        return AlertViewModel(repository, alarmScheduler, notificationScheduler) as T
-
     }
 }
