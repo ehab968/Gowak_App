@@ -1,16 +1,16 @@
 package com.example.gowakapp.core.alerts
 
+import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.os.Build
-import android.provider.Settings
 
 class AlarmScheduler(private val context: Context) {
 
     private val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
+    @SuppressLint("ScheduleExactAlarm")
     fun schedule(
         alertId: Int,
         start: Long,
@@ -20,16 +20,6 @@ class AlarmScheduler(private val context: Context) {
         city: String
     ) {
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-
-            if (!alarmManager.canScheduleExactAlarms()) {
-                val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                context.startActivity(intent)
-                return
-            }
-        }
 
         val startIntent = Intent(context, StartAlarmReceiver::class.java).apply {
             putExtra("weather_desc", weatherDesc)

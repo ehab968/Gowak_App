@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.example.gowakapp.R
 import com.example.gowakapp.core.components.AppTopBar
 import com.example.gowakapp.core.components.LoadingState
+import com.example.gowakapp.core.utils.hasExactAlarmPermission
 import com.example.gowakapp.presentation.alert.ui.components.AlarmFloatingButton
 import com.example.gowakapp.presentation.alert.ui.components.AlertScreenBody
 import com.example.gowakapp.presentation.alert.ui.components.NoAlertScreen
@@ -91,7 +92,13 @@ fun AlertScreen(
                 }
             }
             AlarmFloatingButton {
+                if (!hasExactAlarmPermission(context)) {
 
+                    val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
+                    context.startActivity(intent)
+
+                    return@AlarmFloatingButton
+                }
                 if (hasNotificationPermission(context)) {
                     showSheet = true
                 } else {
