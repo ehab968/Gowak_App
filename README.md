@@ -1,7 +1,7 @@
-# 🌤 Weather Forecast Android Application
+# 🌤 Gowak Android Application
 
 ## 📌 Overview
-Weather Forecast is an Android mobile application that provides real-time weather information based on the user’s current location or a selected location on the map.
+Gowak is an Android mobile application that provides real-time weather information based on the user’s current location or a selected location on the map.
 
 The application allows users to view detailed weather conditions, manage favorite locations, and set customizable weather alerts for conditions such as rain, wind, fog, snow, or extreme temperatures.
 
