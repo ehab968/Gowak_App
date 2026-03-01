@@ -11,6 +11,8 @@ object ColorManager {
     val PurpleGrey40 = Color(0xFF625b71)
     val Pink40 = Color(0xFF7D5260)
     val ContainerColor = Color(0xFF7A5FC2)
+    val Green = Color(0xFF4CAF50)
+    val Red = Color(0xFFF44336)
     val SplashScreenColor = Color(0xFF2a0c44)
     val White = Color(0xFFFFFFFF)
     val SemiWhite = Color(0xFFDEDDDD)

@@ -4,12 +4,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -20,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -45,19 +44,19 @@ fun NoInternetScreen(
                 modifier = Modifier.size(260.dp),
                 painter = painterResource(id = R.drawable.no_internet_image1),
                 contentScale = ContentScale.Crop,
-                contentDescription = "No Internet"
+                contentDescription = stringResource(R.string.no_internet),
             )
 
 
             Text(
-                text = "No Internet Connection",
+                text = stringResource(R.string.no_internet_connection),
                 style = AppTextStyles.font24WhiteSemiBold
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Please check your connection and try again",
+                text = stringResource(R.string.please_check_your_connection_and_try_again),
                 style = AppTextStyles.font16SemiWhiteSemiBold.copy(
                     fontWeight = FontWeight.Normal
                 )
@@ -77,7 +76,7 @@ fun NoInternetScreen(
                     .fillMaxWidth(0.6f)
             ) {
                 Text(
-                    text = "Retry",
+                    text = stringResource(R.string.retry),
                     style = AppTextStyles.font16WhiteSemiBold
                 )
             }

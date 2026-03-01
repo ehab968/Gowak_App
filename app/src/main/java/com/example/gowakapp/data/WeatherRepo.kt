@@ -1,27 +1,36 @@
 package com.example.gowakapp.data
 
-import android.content.Context
 import com.example.gowakapp.data.datasource.local.WeatherLocalDataSource
 import com.example.gowakapp.data.datasource.remote.WeatherRemoteDataSource
 import com.example.gowakapp.data.model.DailyForecastResponse
 import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.data.model.HourlyForecastResponse
+import com.example.gowakapp.data.model.WeatherAlertEntity
 import kotlinx.coroutines.flow.Flow
 
-class WeatherRepo(context: Context) {
-    private val weatherRemoteDataSource = WeatherRemoteDataSource()
-    private val localDataSource = WeatherLocalDataSource(context)
+class WeatherRepo(
+    private val remoteDataSource: WeatherRemoteDataSource,
+    private val localDataSource: WeatherLocalDataSource
+) {
 
-    // remote data source functions
-    suspend fun getHourlyForecast(lat: Double, lon: Double): HourlyForecastResponse {
-        return weatherRemoteDataSource.getHourlyForecast(lat, lon)
+    // -------------- remote data source functions ----------------
+    suspend fun getHourlyForecast(
+        lat: Double, lon: Double, units: String, language: String
+    ): HourlyForecastResponse {
+        return remoteDataSource.getHourlyForecast(lat, lon, units, language)
     }
 
-    suspend fun getDailyForecast(lat: Double, lon: Double): DailyForecastResponse {
-        return weatherRemoteDataSource.getDailyForecast(lat, lon)
+    suspend fun getDailyForecast(
+        lat: Double, lon: Double, units: String, language: String
+    ): DailyForecastResponse {
+        return remoteDataSource.getDailyForecast(lat, lon, units, language)
     }
 
-    // local data source functions
+
+    // ------------ Local data source functions ----------------
+
+
+    // fav functions
     suspend fun addFavorite(favoriteModel: FavoriteModel) =
         localDataSource.insertFavorite(favoriteModel)
 
@@ -37,4 +46,23 @@ class WeatherRepo(context: Context) {
     fun isFavorite(lat: Double, lon: Double): Flow<Boolean> {
         return localDataSource.isFavorite(lat, lon)
     }
+
+
+    // alert functions
+    suspend fun insertAlert(alert: WeatherAlertEntity): Long {
+        return localDataSource.insertAlert(alert)
+    }
+
+    suspend fun deleteAlertById(id: Long) {
+        localDataSource.deleteAlertById(id)
+    }
+
+    fun getAllAlerts(): Flow<List<WeatherAlertEntity>> {
+        return localDataSource.getAllAlerts()
+    }
+
+    suspend fun getAlertById(id: Long): WeatherAlertEntity? {
+        return localDataSource.getAlertById(id)
+    }
+
 }

@@ -16,16 +16,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.gowakapp.R
+import com.example.gowakapp.core.utils.formatNumber
+import com.example.gowakapp.core.utils.formatTemperature
 import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.ui.theme.AppTextStyles
 
 @Composable
 fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit) {
-
+    val locale = LocalConfiguration.current.locales[0]
+    val favTemp = formatNumber(favItem.temperature.toInt(), locale)
+    val favMinTemp = formatNumber(favItem.low.toInt(), locale)
+    val favMaxTemp = formatNumber(favItem.high.toInt(), locale)
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -49,13 +56,14 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit) {
                 .padding(20.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("${favItem.temperature.toInt()}°", style = AppTextStyles.TemperatureStyle)
+            Text(formatTemperature(favTemp), style = AppTextStyles.font72WhiteBold)
 
 
             Column {
 
                 Text(
-                    "H:${favItem.high.toInt()}°  L:${favItem.low.toInt()}°",
+                    text = stringResource(R.string.h) + formatTemperature(favMaxTemp) + "  " +
+                            stringResource(R.string.l) + formatTemperature(favMinTemp),
                     style = AppTextStyles.font16SemiWhiteSemiBold
                 )
                 Row(

@@ -24,7 +24,8 @@ fun HomeScreenBody(
     onReloadClick: () -> Unit,
     onFavoriteClick: () -> Unit,
     isFav: Boolean,
-    onMapClick: () -> Unit
+    onMapClick: () -> Unit,
+    windUnit: String
 ) {
 
     Box(Modifier.fillMaxSize()) {
@@ -43,7 +44,7 @@ fun HomeScreenBody(
                 hourlyForecastResponse.city
             )
             Spacer(modifier = Modifier.height(24.dp))
-            TemperatureDetailsSection(hourlyForecastResponse.forecastList[0])
+            TemperatureDetailsSection(hourlyForecastResponse.forecastList[0], windUnit)
             Spacer(modifier = Modifier.height(30.dp))
             HourlySection(hourlyForecastResponse)
             Spacer(modifier = Modifier.height(30.dp))

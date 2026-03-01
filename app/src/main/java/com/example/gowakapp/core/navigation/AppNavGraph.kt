@@ -1,5 +1,6 @@
 package com.example.gowakapp.core.navigation
 
+import android.annotation.SuppressLint
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.material3.SnackbarHostState
@@ -8,23 +9,25 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.example.gowakapp.presentation.alert.ui.AlertScreen
+import com.example.gowakapp.presentation.alert.viewmodel.AlertViewModel
 import com.example.gowakapp.presentation.favorite.ui.FavoriteScreen
 import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModel
-import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModelFactory
 import com.example.gowakapp.presentation.home.ui.HomeScreen
 import com.example.gowakapp.presentation.home.view_model.HomeViewModel
-import com.example.gowakapp.presentation.home.view_model.HomeViewModelFactory
 import com.example.gowakapp.presentation.map.MapScreen
+import com.example.gowakapp.presentation.setting.ui.SettingsScreen
+import com.example.gowakapp.presentation.setting.viewmodel.SettingsViewModel
 import com.example.gowakapp.presentation.splash.ui.SplashScreen
+import org.koin.androidx.compose.koinViewModel
 
 
+@SuppressLint("NewApi")
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AppNavGraph(
@@ -32,8 +35,6 @@ fun AppNavGraph(
     modifier: Modifier,
     snackBarHostState: SnackbarHostState
 ) {
-
-    val navController = navController
 
     NavHost(
         navController = navController,
@@ -46,12 +47,11 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Home> {
-            val context = LocalContext.current.applicationContext
-            val factory = HomeViewModelFactory(context)
-            val viewModel = viewModel<HomeViewModel>(factory = factory)
+            val viewModel: HomeViewModel = koinViewModel()
             val hourlyState = viewModel.hourlyState.collectAsStateWithLifecycle()
             val dailyState = viewModel.dailyState.collectAsStateWithLifecycle()
-            val isFavorite = viewModel.isFavorite.collectAsState().value
+            val isFavorite = viewModel.isFavorite.collectAsStateWithLifecycle()
+            val windUnit = viewModel.windUnitState.collectAsStateWithLifecycle()
             HomeScreen(
                 navController = navController,
                 snackBarHostState = snackBarHostState,
@@ -59,8 +59,9 @@ fun AppNavGraph(
                 hourlyState = hourlyState.value,
                 dailyState = dailyState.value,
                 onReloadClick = { viewModel.reloadWeather() },
-                isFav = isFavorite,
-                onFavoriteClick = { viewModel.toggleFavorite() }
+                isFav = isFavorite.value,
+                onFavoriteClick = { viewModel.toggleFavorite() },
+                windUnit = windUnit.value
             )
         }
 
@@ -71,8 +72,7 @@ fun AppNavGraph(
                 navController.getBackStackEntry(AppScreens.Home)
             }
 
-            val viewModel: HomeViewModel =
-                viewModel(parentEntry)
+            val viewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
             MapScreen(
                 onLocationSelected = { lat, lon ->
                     viewModel.loadWeather(lat, lon)
@@ -85,16 +85,15 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Favorites> {
-            val context = LocalContext.current.applicationContext
-            val factory = FavoriteViewModelFactory(context)
-            val viewModel = viewModel<FavoriteViewModel>(factory = factory)
+            val viewModel: FavoriteViewModel = koinViewModel()
             val state = viewModel.favoriteState.collectAsStateWithLifecycle()
 
             val navBackStackEntry by navController.currentBackStackEntryAsState()
             val parentEntry = remember(navBackStackEntry) {
                 navController.getBackStackEntry(AppScreens.Home)
             }
-            val homeViewModel = viewModel<HomeViewModel>(parentEntry)
+
+            val homeViewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
             FavoriteScreen(
                 navController = navController,
                 viewModel = viewModel,
@@ -111,11 +110,30 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Settings> {
-//            SettingsScreen()
+
+            val viewModel: SettingsViewModel = koinViewModel()
+            val tempUnits by viewModel.tempUnitsState.collectAsState()
+            val language by viewModel.languageState.collectAsState()
+            val windUnit by viewModel.windState.collectAsState()
+            SettingsScreen(
+                viewModel = viewModel,
+                tempUnits = tempUnits,
+                language = language,
+                windUnit = windUnit
+            )
         }
 
         composable<AppScreens.Alerts> {
-//            AlertsScreen()
+            val alertViewModel: AlertViewModel = koinViewModel()
+
+            val navBackStackEntry by navController.currentBackStackEntryAsState()
+            val parentEntry = remember(navBackStackEntry) {
+                navController.getBackStackEntry(AppScreens.Home)
+            }
+
+            val homeViewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
+
+            AlertScreen(alertViewModel, homeViewModel, snackBarHostState)
         }
     }
 }

@@ -97,4 +97,26 @@ dependencies {
     implementation("androidx.room:room-ktx:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
 
+    // datastore preferences
+    implementation("androidx.datastore:datastore-preferences:1.0.0")
+
+    // appcompat
+    implementation("androidx.appcompat:appcompat:1.6.1")
+
+    // work manager
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
+
+    // koin DI
+    implementation("io.insert-koin:koin-android:4.1.1")
+    implementation("io.insert-koin:koin-androidx-compose:4.1.1")
+    implementation("io.insert-koin:koin-androidx-compose-navigation:4.1.1")
+    implementation("io.insert-koin:koin-androidx-workmanager:4.1.1")
+
+    // testing
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
+    testImplementation("org.mockito:mockito-core:5.5.0")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.1.0")
+    testImplementation("app.cash.turbine:turbine:1.0.0")
+    testImplementation("io.mockk:mockk:1.13.10")
 }

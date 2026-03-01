@@ -1,4 +1,4 @@
-package com.example.gowakapp.presentation.home.view_model
+package com.example.gowakapp.presentation.favorite.viewmodel
 
 import com.example.gowakapp.data.model.FavoriteModel
 

@@ -1,32 +1,31 @@
 package com.example.gowakapp.data.datasource.local
 
-import android.content.Context
-import com.example.gowakapp.core.database.FavoriteWeatherDataBase
 import com.example.gowakapp.data.model.FavoriteModel
+import com.example.gowakapp.data.model.WeatherAlertEntity
 import kotlinx.coroutines.flow.Flow
 
-class WeatherLocalDataSource(context: Context) {
-    private val favoriteDao: FavoriteDao =
-        FavoriteWeatherDataBase.getInstance(context).favoriteDao()
 
-    suspend fun insertFavorite(favoriteModel: FavoriteModel) {
-        favoriteDao.insertFavorite(favoriteModel)
-    }
+interface WeatherLocalDataSource {
 
-    suspend fun deleteFavorite(id: Int) {
-        favoriteDao.deleteFavorite(id)
-    }
+    // favorite functions
 
-    fun getAllFavorites(): Flow<List<FavoriteModel>> {
-        return favoriteDao.getAllFavorites()
-    }
+    suspend fun insertFavorite(favoriteModel: FavoriteModel)
 
-    fun getFavoriteById(id: Int): Flow<FavoriteModel> {
-        return favoriteDao.getFavoriteById(id)
-    }
+    suspend fun deleteFavorite(id: Int)
 
-    fun isFavorite(lat: Double, lon: Double): Flow<Boolean> {
-        return favoriteDao.isFavorite(lat, lon)
-    }
+    fun getAllFavorites(): Flow<List<FavoriteModel>>
 
+    fun getFavoriteById(id: Int): Flow<FavoriteModel>
+
+    fun isFavorite(lat: Double, lon: Double): Flow<Boolean>
+
+
+    // alert functions
+
+    suspend fun insertAlert(alert: WeatherAlertEntity): Long
+
+    suspend fun getAlertById(id: Long): WeatherAlertEntity?
+
+    suspend fun deleteAlertById(id: Long)
+    fun getAllAlerts(): Flow<List<WeatherAlertEntity>>
 }
