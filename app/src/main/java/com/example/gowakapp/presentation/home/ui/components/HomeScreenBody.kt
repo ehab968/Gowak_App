@@ -49,9 +49,9 @@ fun HomeScreenBody(
             HourlySection(hourlyForecastResponse)
             Spacer(modifier = Modifier.height(30.dp))
             DaysForecastSection(dailyForecastResponse)
-            Spacer(modifier = Modifier.height(30.dp))
-            OtherCitiesSection()
             Spacer(modifier = Modifier.height(80.dp))
+//            OtherCitiesSection()
+//            Spacer(modifier = Modifier.height(80.dp))
         }
         MapFloatingButton(onMapClick)
     }
