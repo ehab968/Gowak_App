@@ -14,6 +14,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.navigation
 import com.example.gowakapp.presentation.alert.ui.AlertScreen
 import com.example.gowakapp.presentation.alert.viewmodel.AlertViewModel
 import com.example.gowakapp.presentation.favorite.ui.FavoriteScreen
@@ -38,7 +39,7 @@ fun AppNavGraph(
 
     NavHost(
         navController = navController,
-        startDestination = AppScreens.Home,
+        startDestination = AppScreens.Splash,
         modifier = modifier
     ) {
 
@@ -46,97 +47,105 @@ fun AppNavGraph(
             SplashScreen(navController)
         }
 
-        composable<AppScreens.Home> {
-            val viewModel: HomeViewModel = koinViewModel()
-            val hourlyState = viewModel.hourlyState.collectAsStateWithLifecycle()
-            val dailyState = viewModel.dailyState.collectAsStateWithLifecycle()
-            val isFavorite = viewModel.isFavorite.collectAsStateWithLifecycle()
-            val windUnit = viewModel.windUnitState.collectAsStateWithLifecycle()
-            val tempUnit = viewModel.temperatureUnitState.collectAsStateWithLifecycle()
-            HomeScreen(
-                navController = navController,
-                snackBarHostState = snackBarHostState,
-                viewModel = viewModel,
-                hourlyState = hourlyState.value,
-                dailyState = dailyState.value,
-                onReloadClick = { viewModel.reloadWeather() },
-                isFav = isFavorite.value,
-                onFavoriteClick = { viewModel.toggleFavorite() },
-                windUnit = windUnit.value,
-                tempUnits = tempUnit.value
-            )
-        }
-
-        composable<AppScreens.Map> {
-            val navBackStackEntry by navController.currentBackStackEntryAsState()
-
-            val parentEntry = remember(navBackStackEntry) {
-                navController.getBackStackEntry(AppScreens.Home)
-            }
-
-            val viewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
-            MapScreen(
-                onLocationSelected = { lat, lon ->
-                    viewModel.loadWeather(lat, lon)
-                    navController.popBackStack()
-                },
-                onBack = {
-                    navController.popBackStack()
+        navigation<AppScreens.MainGraph>(
+            startDestination = AppScreens.Home
+        ) {
+            composable<AppScreens.Home> {
+                val navBackStackEntry by navController.currentBackStackEntryAsState()
+                val parentEntry = remember(navBackStackEntry) {
+                    navController.getBackStackEntry(AppScreens.MainGraph)
                 }
-            )
-        }
-
-        composable<AppScreens.Favorites> {
-            val favoriteViewModel: FavoriteViewModel = koinViewModel()
-            val uiState = favoriteViewModel.favoriteState.collectAsStateWithLifecycle()
-
-            val navBackStackEntry by navController.currentBackStackEntryAsState()
-            val parentEntry = remember(navBackStackEntry) {
-                navController.getBackStackEntry(AppScreens.Home)
+                val viewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
+                val hourlyState = viewModel.hourlyState.collectAsStateWithLifecycle()
+                val dailyState = viewModel.dailyState.collectAsStateWithLifecycle()
+                val isFavorite = viewModel.isFavorite.collectAsStateWithLifecycle()
+                val windUnit = viewModel.windUnitState.collectAsStateWithLifecycle()
+                val tempUnit = viewModel.temperatureUnitState.collectAsStateWithLifecycle()
+                HomeScreen(
+                    navController = navController,
+                    snackBarHostState = snackBarHostState,
+                    viewModel = viewModel,
+                    hourlyState = hourlyState.value,
+                    dailyState = dailyState.value,
+                    onReloadClick = { viewModel.reloadWeather() },
+                    isFav = isFavorite.value,
+                    onFavoriteClick = { viewModel.toggleFavorite() },
+                    windUnit = windUnit.value,
+                    tempUnits = tempUnit.value
+                )
             }
 
-            val homeViewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
-            FavoriteScreen(
-                navController = navController,
-                favoriteViewModel = favoriteViewModel,
-                uiState = uiState.value,
-                homeViewModel = homeViewModel,
-                snackBarHostState = snackBarHostState,
-                onFavoriteClick = { lat, lon ->
-                    homeViewModel.loadWeather(lat, lon)
-                    navController.popBackStack(
-                        route = AppScreens.Home,
-                        inclusive = false
-                    )
+            composable<AppScreens.Map> {
+                val navBackStackEntry by navController.currentBackStackEntryAsState()
+
+                val parentEntry = remember(navBackStackEntry) {
+                    navController.getBackStackEntry(AppScreens.MainGraph)
                 }
-            )
-        }
 
-        composable<AppScreens.Settings> {
-
-            val viewModel: SettingsViewModel = koinViewModel()
-            val tempUnits by viewModel.tempUnitsState.collectAsState()
-            val language by viewModel.languageState.collectAsState()
-            val windUnit by viewModel.windState.collectAsState()
-            SettingsScreen(
-                viewModel = viewModel,
-                tempUnits = tempUnits,
-                language = language,
-                windUnit = windUnit
-            )
-        }
-
-        composable<AppScreens.Alerts> {
-            val alertViewModel: AlertViewModel = koinViewModel()
-
-            val navBackStackEntry by navController.currentBackStackEntryAsState()
-            val parentEntry = remember(navBackStackEntry) {
-                navController.getBackStackEntry(AppScreens.Home)
+                val viewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
+                MapScreen(
+                    onLocationSelected = { lat, lon ->
+                        viewModel.loadWeather(lat, lon)
+                        navController.popBackStack()
+                    },
+                    onBack = {
+                        navController.popBackStack()
+                    }
+                )
             }
 
-            val homeViewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
+            composable<AppScreens.Favorites> {
+                val favoriteViewModel: FavoriteViewModel = koinViewModel()
+                val uiState = favoriteViewModel.favoriteState.collectAsStateWithLifecycle()
 
-            AlertScreen(alertViewModel, homeViewModel, snackBarHostState)
+                val navBackStackEntry by navController.currentBackStackEntryAsState()
+                val parentEntry = remember(navBackStackEntry) {
+                    navController.getBackStackEntry(AppScreens.MainGraph)
+                }
+
+                val homeViewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
+                FavoriteScreen(
+                    navController = navController,
+                    favoriteViewModel = favoriteViewModel,
+                    uiState = uiState.value,
+                    homeViewModel = homeViewModel,
+                    snackBarHostState = snackBarHostState,
+                    onFavoriteClick = { lat, lon ->
+                        homeViewModel.loadWeather(lat, lon)
+                        navController.popBackStack(
+                            route = AppScreens.Home,
+                            inclusive = false
+                        )
+                    }
+                )
+            }
+
+            composable<AppScreens.Settings> {
+
+                val viewModel: SettingsViewModel = koinViewModel()
+                val tempUnits by viewModel.tempUnitsState.collectAsState()
+                val language by viewModel.languageState.collectAsState()
+                val windUnit by viewModel.windState.collectAsState()
+                SettingsScreen(
+                    viewModel = viewModel,
+                    tempUnits = tempUnits,
+                    language = language,
+                    windUnit = windUnit
+                )
+            }
+
+            composable<AppScreens.Alerts> {
+                val alertViewModel: AlertViewModel = koinViewModel()
+
+                val navBackStackEntry by navController.currentBackStackEntryAsState()
+                val parentEntry = remember(navBackStackEntry) {
+                    navController.getBackStackEntry(AppScreens.MainGraph)
+                }
+
+                val homeViewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
+
+                AlertScreen(alertViewModel, homeViewModel, snackBarHostState)
+            }
         }
     }
 }

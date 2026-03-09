@@ -65,4 +65,6 @@
     <string name="c">C</string>
     <string name="f">F</string>
     <string name="k">K</string>
+    <string name="alarm">Alarm</string>
+    <string name="notification">Notification</string>
 </resources>

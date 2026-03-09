@@ -37,7 +37,6 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit, tempUnit: Stri
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(200.dp)
             .clickable {
                 onClick()
             }
@@ -46,7 +45,9 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit, tempUnit: Stri
         Image(
             painter = painterResource(id = R.drawable.custom_rectangle),
             contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp),
             contentScale = ContentScale.FillBounds,
             alpha = 0.7f
         )
@@ -57,7 +58,10 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit, tempUnit: Stri
                 .padding(20.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(formatTemperature(favTemp, tempUnit, 28.sp), style = AppTextStyles.font72WhiteBold)
+            Text(
+                formatTemperature(favTemp, tempUnit, 28.sp),
+                style = AppTextStyles.font72WhiteBold
+            )
 
 
             Column {
@@ -82,6 +86,7 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit, tempUnit: Stri
                         style = AppTextStyles.font16SemiWhiteSemiBold
                     )
                 }
+
             }
 
 

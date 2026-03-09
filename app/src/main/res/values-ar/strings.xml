@@ -66,4 +66,6 @@
     <string name="c">س</string>
     <string name="f">ف</string>
     <string name="k">ك</string>
+    <string name="alarm">منبه</string>
+    <string name="notification">اشعار</string>
 </resources>

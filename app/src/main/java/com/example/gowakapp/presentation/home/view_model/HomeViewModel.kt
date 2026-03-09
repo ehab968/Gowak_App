@@ -76,6 +76,7 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
 
     private var currentLat: Double? = null
     private var currentLon: Double? = null
+    private var isWeatherLoaded = false
     private lateinit var favoriteModel: FavoriteModel
 
 
@@ -147,6 +148,9 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
     }
 
     fun loadInitialWeather(lat: Double, lon: Double) {
+        if (isWeatherLoaded) return
+
+        isWeatherLoaded = true
         if (currentLat == null && currentLon == null) {
             loadWeather(lat, lon)
         }
