@@ -54,6 +54,12 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
         AppConstants.METER_SEC
     )
 
+    val temperatureUnitState = dataStore.unitsFlow.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        AppConstants.METRIC
+    )
+
     val isFavorite: StateFlow<Boolean> = currentFavorite
         .map { it != null }
         .stateIn(

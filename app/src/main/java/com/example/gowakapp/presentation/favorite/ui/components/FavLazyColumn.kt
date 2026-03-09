@@ -19,7 +19,8 @@ fun FavLazyColumn(
     favList: List<FavoriteModel>,
     removeFavorite: ((Int) -> Unit),
     navController: NavHostController,
-    onFavoriteClick: (Double, Double) -> Unit
+    onFavoriteClick: (Double, Double) -> Unit,
+    tempUnit: String
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -39,6 +40,7 @@ fun FavLazyColumn(
             SwipeBox(
                 dismissState, favItem,
                 onClick = { onFavoriteClick(favItem.latitude, favItem.longitude) },
+                tempUnit = tempUnit
             )
         }
     }

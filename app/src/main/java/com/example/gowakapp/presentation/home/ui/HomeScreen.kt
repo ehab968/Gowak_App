@@ -42,7 +42,8 @@ fun HomeScreen(
     onReloadClick: () -> Unit,
     onFavoriteClick: () -> Unit,
     snackBarHostState: SnackbarHostState,
-    windUnit: String
+    windUnit: String,
+    tempUnits: String
 
 ) {
     val context = LocalContext.current
@@ -65,7 +66,8 @@ fun HomeScreen(
                 onFavoriteClick = onFavoriteClick,
                 onMapClick = { navController.navigate(AppScreens.Map) },
                 isFav = isFav,
-                windUnit = windUnit
+                windUnit = windUnit,
+                tempUnits = tempUnits
             )
         }
 

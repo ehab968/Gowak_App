@@ -62,4 +62,7 @@
     <string name="failed_to_delete_alert">Failed to delete alert</string>
     <string name="alert_added_successfully">Alert Added</string>
     <string name="failed_to_add_alert">Failed to add alert</string>
+    <string name="c">C</string>
+    <string name="f">F</string>
+    <string name="k">K</string>
 </resources>

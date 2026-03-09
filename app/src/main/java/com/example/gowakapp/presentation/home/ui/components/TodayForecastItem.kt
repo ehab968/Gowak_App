@@ -18,11 +18,11 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.gowakapp.R
 import com.example.gowakapp.core.utils.formatNumber
-import com.example.gowakapp.core.utils.formatTemperature
 import com.example.gowakapp.core.utils.getDayNameFromTimestamp
 import com.example.gowakapp.data.model.DailyItem
 import com.example.gowakapp.ui.theme.AppTextStyles
 import com.example.gowakapp.ui.theme.ColorManager
+import formatTemperature
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
@@ -30,7 +30,8 @@ fun TodayForecastItem(
     dailyItem: DailyItem,
     weekMinTemp: Double,
     weekMaxTemp: Double,
-    isToday: Boolean
+    isToday: Boolean,
+    tempUnits: String
 ) {
     val dayName = getDayNameFromTimestamp(dailyItem.dt)
     val dayMin = dailyItem.temp.min
@@ -67,7 +68,7 @@ fun TodayForecastItem(
             contentAlignment = Alignment.CenterEnd
         ) {
             Text(
-                text = formatTemperature(dayMinFormat),
+                text = formatTemperature(dayMinFormat, tempUnits),
                 style = AppTextStyles.font18WhiteSemiBold.copy(
                     color = ColorManager.White.copy(alpha = 0.5f)
                 )
@@ -91,7 +92,7 @@ fun TodayForecastItem(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = formatTemperature(dayMaxFormat),
+                text = formatTemperature(dayMaxFormat, tempUnits),
                 style = AppTextStyles.font18WhiteSemiBold
             )
         }

@@ -18,14 +18,14 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.gowakapp.core.components.AppCustomBox
 import com.example.gowakapp.core.utils.formatNumber
-import com.example.gowakapp.core.utils.formatTemperature
 import com.example.gowakapp.core.utils.formatToAmPm
 import com.example.gowakapp.data.model.ForecastItem
 import com.example.gowakapp.ui.theme.AppTextStyles
+import formatTemperature
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun HourlyForecastItem(forecastItem: ForecastItem) {
+fun HourlyForecastItem(forecastItem: ForecastItem, tempUnits: String) {
     val locale = LocalConfiguration.current.locales[0]
     val temp = formatNumber(forecastItem.main.temperature.toInt(), locale)
     val time = formatToAmPm(forecastItem.dateTimeText, locale)
@@ -53,7 +53,7 @@ fun HourlyForecastItem(forecastItem: ForecastItem) {
             Spacer(modifier = Modifier.height(5.dp))
 
             Text(
-                text = formatTemperature(temp),
+                text = formatTemperature(temp, tempUnits),
                 style = AppTextStyles.font16SemiWhiteSemiBold
             )
         }

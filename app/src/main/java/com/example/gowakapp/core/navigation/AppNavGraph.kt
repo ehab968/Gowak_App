@@ -52,6 +52,7 @@ fun AppNavGraph(
             val dailyState = viewModel.dailyState.collectAsStateWithLifecycle()
             val isFavorite = viewModel.isFavorite.collectAsStateWithLifecycle()
             val windUnit = viewModel.windUnitState.collectAsStateWithLifecycle()
+            val tempUnit = viewModel.temperatureUnitState.collectAsStateWithLifecycle()
             HomeScreen(
                 navController = navController,
                 snackBarHostState = snackBarHostState,
@@ -61,7 +62,8 @@ fun AppNavGraph(
                 onReloadClick = { viewModel.reloadWeather() },
                 isFav = isFavorite.value,
                 onFavoriteClick = { viewModel.toggleFavorite() },
-                windUnit = windUnit.value
+                windUnit = windUnit.value,
+                tempUnits = tempUnit.value
             )
         }
 
@@ -85,8 +87,8 @@ fun AppNavGraph(
         }
 
         composable<AppScreens.Favorites> {
-            val viewModel: FavoriteViewModel = koinViewModel()
-            val state = viewModel.favoriteState.collectAsStateWithLifecycle()
+            val favoriteViewModel: FavoriteViewModel = koinViewModel()
+            val uiState = favoriteViewModel.favoriteState.collectAsStateWithLifecycle()
 
             val navBackStackEntry by navController.currentBackStackEntryAsState()
             val parentEntry = remember(navBackStackEntry) {
@@ -96,8 +98,9 @@ fun AppNavGraph(
             val homeViewModel: HomeViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
             FavoriteScreen(
                 navController = navController,
-                viewModel = viewModel,
-                state = state.value,
+                favoriteViewModel = favoriteViewModel,
+                uiState = uiState.value,
+                homeViewModel = homeViewModel,
                 snackBarHostState = snackBarHostState,
                 onFavoriteClick = { lat, lon ->
                     homeViewModel.loadWeather(lat, lon)
