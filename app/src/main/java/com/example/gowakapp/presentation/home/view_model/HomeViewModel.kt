@@ -54,6 +54,12 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
         AppConstants.METER_SEC
     )
 
+    val temperatureUnitState = dataStore.unitsFlow.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        AppConstants.METRIC
+    )
+
     val isFavorite: StateFlow<Boolean> = currentFavorite
         .map { it != null }
         .stateIn(
@@ -70,6 +76,7 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
 
     private var currentLat: Double? = null
     private var currentLon: Double? = null
+    private var isWeatherLoaded = false
     private lateinit var favoriteModel: FavoriteModel
 
 
@@ -141,6 +148,9 @@ class HomeViewModel(val weatherRepo: WeatherRepo, val dataStore: SettingsDataSto
     }
 
     fun loadInitialWeather(lat: Double, lon: Double) {
+        if (isWeatherLoaded) return
+
+        isWeatherLoaded = true
         if (currentLat == null && currentLon == null) {
             loadWeather(lat, lon)
         }

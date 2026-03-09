@@ -15,16 +15,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gowakapp.R
 import com.example.gowakapp.core.utils.formatNumber
-import com.example.gowakapp.core.utils.formatTemperature
 import com.example.gowakapp.core.utils.formatTime
 import com.example.gowakapp.data.model.City
 import com.example.gowakapp.data.model.DailyItem
 import com.example.gowakapp.data.model.ForecastItem
 import com.example.gowakapp.ui.theme.AppTextStyles
+import formatTemperature
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-public fun TemperatureSection(hourlyItem: ForecastItem, dailyItem: DailyItem, city: City) {
+fun TemperatureSection(
+    hourlyItem: ForecastItem,
+    dailyItem: DailyItem,
+    city: City,
+    tempUnits: String
+) {
     val locale = LocalConfiguration.current.locales[0]
     val sunsetTime = formatTime(city.sunset, city.timezone, locale)
     val sunriseTime = formatTime(city.sunrise, city.timezone, locale)
@@ -32,18 +37,18 @@ public fun TemperatureSection(hourlyItem: ForecastItem, dailyItem: DailyItem, ci
     val maxTemp = formatNumber(dailyItem.temp.max.toInt(), locale)
     val minTemp = formatNumber(dailyItem.temp.min.toInt(), locale)
 
-    FeelsLikeRow(hourlyItem, city)
+    FeelsLikeRow(hourlyItem, city, tempUnits)
 
     Spacer(modifier = Modifier.height(16.dp))
 
     Text(city.name, style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp))
     Text(
-        text = formatTemperature(currentTemp),
+        text = formatTemperature(currentTemp, tempUnits, 28.sp),
         style = AppTextStyles.font72WhiteBold
     )
     Text(
-        text = stringResource(R.string.h) + formatTemperature(maxTemp) + "  " +
-                stringResource(R.string.l) + formatTemperature(minTemp),
+        text = stringResource(R.string.h) + formatTemperature(maxTemp, tempUnits) + "  " +
+                stringResource(R.string.l) + formatTemperature(minTemp, tempUnits),
         style = AppTextStyles.font16SemiWhiteSemiBold.copy(fontSize = 18.sp),
     )
     Spacer(modifier = Modifier.height(4.dp))

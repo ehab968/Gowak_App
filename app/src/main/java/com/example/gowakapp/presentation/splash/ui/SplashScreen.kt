@@ -47,7 +47,7 @@ fun SplashScreen(navController: NavHostController) {
     LaunchedEffect(progress) {
         if (progress == 1f) {
             delay(500)
-            navController.navigate(AppScreens.Home) {
+            navController.navigate(AppScreens.MainGraph) {
                 popUpTo(AppScreens.Splash) { inclusive = true }
             }
         }

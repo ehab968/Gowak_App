@@ -8,8 +8,8 @@ import androidx.compose.ui.unit.dp
 import com.example.gowakapp.data.model.DailyForecastResponse
 
 @Composable
-fun DaysForecastSection(dailyForecastResponse: DailyForecastResponse) {
+fun DaysForecastSection(dailyForecastResponse: DailyForecastResponse, tempUnits: String) {
     TodayText()
     Spacer(modifier = Modifier.height(10.dp))
-    TodayForecastLazyColumn(dailyForecastResponse)
+    TodayForecastLazyColumn(dailyForecastResponse, tempUnits)
 }

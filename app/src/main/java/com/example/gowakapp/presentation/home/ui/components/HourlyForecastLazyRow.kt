@@ -13,7 +13,7 @@ import com.example.gowakapp.data.model.ForecastItem
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun HourlyForecastLazyRow(forecastList: List<ForecastItem>) {
+fun HourlyForecastLazyRow(forecastList: List<ForecastItem>, tempUnits: String) {
 
     LazyRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -21,7 +21,7 @@ fun HourlyForecastLazyRow(forecastList: List<ForecastItem>) {
     ) {
 
         items(forecastList) { forecastItem ->
-            HourlyForecastItem(forecastItem)
+            HourlyForecastItem(forecastItem, tempUnits)
         }
     }
 }

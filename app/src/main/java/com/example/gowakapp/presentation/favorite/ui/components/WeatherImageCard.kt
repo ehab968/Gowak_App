@@ -20,15 +20,16 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.gowakapp.R
 import com.example.gowakapp.core.utils.formatNumber
-import com.example.gowakapp.core.utils.formatTemperature
 import com.example.gowakapp.data.model.FavoriteModel
 import com.example.gowakapp.ui.theme.AppTextStyles
+import formatTemperature
 
 @Composable
-fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit) {
+fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit, tempUnit: String) {
     val locale = LocalConfiguration.current.locales[0]
     val favTemp = formatNumber(favItem.temperature.toInt(), locale)
     val favMinTemp = formatNumber(favItem.low.toInt(), locale)
@@ -36,7 +37,6 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(200.dp)
             .clickable {
                 onClick()
             }
@@ -45,7 +45,9 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit) {
         Image(
             painter = painterResource(id = R.drawable.custom_rectangle),
             contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp),
             contentScale = ContentScale.FillBounds,
             alpha = 0.7f
         )
@@ -56,14 +58,20 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit) {
                 .padding(20.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(formatTemperature(favTemp), style = AppTextStyles.font72WhiteBold)
+            Text(
+                formatTemperature(favTemp, tempUnit, 28.sp),
+                style = AppTextStyles.font72WhiteBold
+            )
 
 
             Column {
 
                 Text(
-                    text = stringResource(R.string.h) + formatTemperature(favMaxTemp) + "  " +
-                            stringResource(R.string.l) + formatTemperature(favMinTemp),
+                    text = stringResource(R.string.h) + formatTemperature(
+                        favMaxTemp,
+                        tempUnit
+                    ) + "  " +
+                            stringResource(R.string.l) + formatTemperature(favMinTemp, tempUnit),
                     style = AppTextStyles.font16SemiWhiteSemiBold
                 )
                 Row(
@@ -78,6 +86,7 @@ fun WeatherImageCard(favItem: FavoriteModel, onClick: () -> Unit) {
                         style = AppTextStyles.font16SemiWhiteSemiBold
                     )
                 }
+
             }
 
 

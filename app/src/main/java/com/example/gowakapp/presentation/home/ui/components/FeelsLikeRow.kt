@@ -21,15 +21,15 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.gowakapp.R
 import com.example.gowakapp.core.utils.formatNumber
-import com.example.gowakapp.core.utils.formatTemperature
 import com.example.gowakapp.core.utils.rememberCityCurrentTime
 import com.example.gowakapp.data.model.City
 import com.example.gowakapp.data.model.ForecastItem
 import com.example.gowakapp.ui.theme.AppTextStyles
+import formatTemperature
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun FeelsLikeRow(hourlyItem: ForecastItem, city: City) {
+fun FeelsLikeRow(hourlyItem: ForecastItem, city: City, tempUnits: String) {
     val locale = LocalConfiguration.current.locales[0]
     val time = rememberCityCurrentTime(city.timezone, locale)
     val feelsLikeTemp = formatNumber(hourlyItem.main.feelsLike.toInt(), locale)
@@ -54,7 +54,10 @@ fun FeelsLikeRow(hourlyItem: ForecastItem, city: City) {
 
             CustomColumn(
                 text1 = hourlyItem.weather.first().description,
-                text2 = stringResource(R.string.feels_like) + formatTemperature(feelsLikeTemp),
+                text2 = stringResource(R.string.feels_like) + formatTemperature(
+                    feelsLikeTemp,
+                    tempUnits
+                ),
             )
 
             Spacer(modifier = Modifier.weight(1f))

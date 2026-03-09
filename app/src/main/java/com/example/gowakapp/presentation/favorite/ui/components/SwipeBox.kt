@@ -9,7 +9,8 @@ import com.example.gowakapp.data.model.FavoriteModel
 fun SwipeBox(
     dismissState: SwipeToDismissBoxState,
     favItem: FavoriteModel,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    tempUnit: String
 ) {
     SwipeToDismissBox(
         state = dismissState,
@@ -20,7 +21,7 @@ fun SwipeBox(
         },
 
         content = {
-            WeatherImageCard(favItem, onClick)
+            WeatherImageCard(favItem, onClick, tempUnit)
         }
     )
 }

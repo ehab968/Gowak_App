@@ -13,7 +13,7 @@ import com.example.gowakapp.data.model.DailyForecastResponse
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun TodayForecastLazyColumn(dailyForecastResponse: DailyForecastResponse) {
+fun TodayForecastLazyColumn(dailyForecastResponse: DailyForecastResponse, tempUnits: String) {
     val weekMinTemp =
         dailyForecastResponse.list.minOf { it.temp.min }
 
@@ -35,7 +35,8 @@ fun TodayForecastLazyColumn(dailyForecastResponse: DailyForecastResponse) {
                     dailyItem = dailyItem,
                     weekMinTemp = weekMinTemp,
                     weekMaxTemp = weekMaxTemp,
-                    isToday = isToday
+                    isToday = isToday,
+                    tempUnits = tempUnits
                 )
             }
         }

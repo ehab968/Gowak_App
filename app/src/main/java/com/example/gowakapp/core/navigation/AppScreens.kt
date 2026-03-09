@@ -8,6 +8,9 @@ sealed class AppScreens() {
     object Splash : AppScreens()
 
     @Serializable
+    object MainGraph : AppScreens()
+
+    @Serializable
     object Home : AppScreens()
 
     @Serializable

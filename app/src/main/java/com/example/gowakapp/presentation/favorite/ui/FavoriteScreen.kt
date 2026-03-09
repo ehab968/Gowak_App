@@ -7,6 +7,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -20,41 +21,45 @@ import com.example.gowakapp.presentation.favorite.ui.components.FavLazyColumn
 import com.example.gowakapp.presentation.favorite.ui.components.NoFavScreen
 import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteState
 import com.example.gowakapp.presentation.favorite.viewmodel.FavoriteViewModel
+import com.example.gowakapp.presentation.home.view_model.HomeViewModel
 
 @Composable
 fun FavoriteScreen(
     navController: NavHostController,
-    viewModel: FavoriteViewModel,
-    state: FavoriteState,
+    favoriteViewModel: FavoriteViewModel,
+    uiState: FavoriteState,
     snackBarHostState: SnackbarHostState,
-    onFavoriteClick: (Double, Double) -> Unit
+    onFavoriteClick: (Double, Double) -> Unit,
+    homeViewModel: HomeViewModel
 ) {
     val context = LocalContext.current
+    val tempUnit = homeViewModel.temperatureUnitState.collectAsState().value
     Column {
 
         AppTopBar(text = stringResource(R.string.favorites))
         Spacer(modifier = Modifier.height(18.dp))
-        when (state) {
+        when (uiState) {
             is FavoriteState.Loading -> {
                 LoadingState()
             }
 
             is FavoriteState.Success -> {
-                if (state.data.isEmpty()) {
+                if (uiState.data.isEmpty()) {
                     NoFavScreen()
                 } else {
                     FavLazyColumn(
-                        favList = state.data,
-                        removeFavorite = { id -> viewModel.removeFavorite(id) },
+                        favList = uiState.data,
+                        removeFavorite = { id -> favoriteViewModel.removeFavorite(id) },
                         navController = navController,
-                        onFavoriteClick = onFavoriteClick
+                        onFavoriteClick = onFavoriteClick,
+                        tempUnit = tempUnit
                     )
                 }
             }
 
             is FavoriteState.Error -> {
                 ErrorDialog(
-                    message = state.message,
+                    message = uiState.message,
                     dismissButtonText = stringResource(R.string.ok),
                     onDismiss = {})
             }
@@ -62,8 +67,8 @@ fun FavoriteScreen(
     }
 
 
-    LaunchedEffect(key1 = viewModel.favoriteEvent) {
-        viewModel.favoriteEvent.collect { eventMessage ->
+    LaunchedEffect(key1 = favoriteViewModel.favoriteEvent) {
+        favoriteViewModel.favoriteEvent.collect { eventMessage ->
             snackBarHostState.showSnackbar(
                 message = context.resources.getString(eventMessage),
                 duration = SnackbarDuration.Short,

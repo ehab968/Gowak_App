@@ -11,8 +11,8 @@ import com.example.gowakapp.data.model.HourlyForecastResponse
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun HourlySection(hourlyForecastResponse: HourlyForecastResponse) {
+fun HourlySection(hourlyForecastResponse: HourlyForecastResponse, tempUnits: String) {
     HourlyText()
     Spacer(modifier = Modifier.height(10.dp))
-    HourlyForecastLazyRow(hourlyForecastResponse.forecastList)
+    HourlyForecastLazyRow(hourlyForecastResponse.forecastList, tempUnits)
 }

@@ -63,4 +63,9 @@
     <string name="failed_to_delete_alert">فشل حذف التنبيه</string>
     <string name="alert_added_successfully">تمت إضافة التنبيه بنجاح</string>
     <string name="failed_to_add_alert">فشل إضافة التنبيه</string>
+    <string name="c">س</string>
+    <string name="f">ف</string>
+    <string name="k">ك</string>
+    <string name="alarm">منبه</string>
+    <string name="notification">اشعار</string>
 </resources>
