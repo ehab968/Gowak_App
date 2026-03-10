@@ -104,8 +104,3 @@ https://api.openweathermap.org/data/2.5/forecast
 - Integrating Maps and Location services
 - Supporting multiple languages and units
 - Writing clean and maintainable Android code
-
----
-
-## 👨‍💻 Author
-Ehab Salah
